@@ -1,38 +1,51 @@
-:root{--fundo:#081916;--menta:#80fbcc;--tinta:#0b2b23;--papel:#f7f9f5;--linha:#cbd7cf}
+@font-face{
+  font-family:Manrope;
+  src:url("fontes/manrope.woff2") format("woff2");
+  font-weight:200 800;
+  font-display:swap;
+}
+@font-face{
+  font-family:Inter;
+  src:url("fontes/inter.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+:root{--fundo:#0a1418;--menta:#75ebc3;--tinta:#101e24;--papel:#f8fafa;--linha:#cad5d6}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ol{margin:0}
-body{background:var(--papel);color:var(--tinta);font:16px Arial,Helvetica,sans-serif}
+body{background:var(--papel);color:var(--tinta);font:16px Inter,Arial,sans-serif;letter-spacing:-.015em}
+h1,h2,h3,.logo{font-family:Manrope,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:5px}
 :focus-visible{outline:3px solid #298cfa;outline-offset:5px}
 .wrap{width:min(86%,1280px);margin:auto}
 .capa,footer{background:var(--fundo);color:var(--papel)}
-.capa{overflow:hidden;background:radial-gradient(ellipse at 75% 52%,#103028,transparent 49%),var(--fundo)}
+.capa{overflow:hidden;background:radial-gradient(ellipse at 75% 52%,#102c2e,transparent 52%),var(--fundo)}
 header,nav,.logo,.externo,.cta,footer .wrap,.tag{display:flex;align-items:center}
 header,footer .wrap{justify-content:space-between;gap:24px}
 header{height:94px;border-bottom:1px solid #ffffff26}
-.logo{font-size:26px;letter-spacing:-1.4px;font-weight:600;gap:11px;white-space:nowrap}
+.logo{font-size:27px;letter-spacing:-1.4px;font-weight:780;gap:11px;white-space:nowrap}
 .logo:hover{text-decoration:none}
-nav{gap:clamp(26px,3.8vw,66px);font-size:15px;color:#deebe4}
-.externo,.cta{border-radius:30px;font-weight:600;font-size:15px;gap:16px;width:fit-content}
+nav{gap:clamp(26px,3.8vw,66px);font-size:15px;font-weight:510;color:#deebe4}
+.externo,.cta{border-radius:6px;font-weight:620;font-size:15px;gap:16px;width:fit-content}
 .externo{padding:10px 20px;border:1px solid #ffffff61}
 .externo span,.cta span{font:22px/1 Arial,sans-serif}
 .externo:hover,.cta:hover{text-decoration:none;color:var(--fundo);background:white}
-.hero{display:grid;grid-template-columns:50% 50%;align-items:center;padding:clamp(70px,6.5vw,110px) 0 clamp(78px,7vw,120px)}
-.tag,small{font:600 12px/1.5 'Courier New',monospace;letter-spacing:.11em;text-transform:uppercase;color:#13614b}
-.tag{gap:12px}
-.tag:before{content:"";height:8px;width:8px;background:currentColor;border-radius:50%}
+.hero{display:grid;grid-template-columns:53% 47%;align-items:center;padding:clamp(68px,5.8vw,94px) 0 clamp(78px,6.6vw,108px)}
+.tag,small{font:650 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#13614b}
+.tag{gap:14px}
+.tag:before{content:"";height:2px;width:32px;background:currentColor}
 .hero .tag{color:var(--menta)}
-h1{font-size:clamp(56px,6.85vw,102px);line-height:.99;font-weight:500;letter-spacing:-.067em;margin:32px 0 26px}
-em{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.057em;color:var(--menta)}
-p{color:#455e56;line-height:1.6;font-size:17px;text-wrap:pretty}
-.intro{font-size:clamp(18px,1.42vw,21px);color:#c5d5cf;max-width:24em;line-height:1.48}
+h1{font-size:min(6.95vw,104px);line-height:1.02;font-weight:740;letter-spacing:-.052em;word-spacing:.04em;margin:28px 0 26px}
+h1 span{color:var(--menta)}
+p{color:#435359;line-height:1.65;font-size:16px;text-wrap:pretty}
+.intro{font-size:clamp(17px,1.32vw,20px);color:#becccf;max-width:min(27em,95%);line-height:1.55}
 .cta{padding:17px 25px;background:var(--menta);color:var(--fundo);margin-top:34px;gap:25px}
 .arte{position:relative;align-self:stretch;pointer-events:none}
-canvas{width:115%;position:absolute;left:51%;top:50%;transform:translate(-50%,-50%)}
+canvas{width:112%;position:absolute;left:50%;top:46%;transform:translate(-50%,-50%)}
 section{padding:clamp(70px,7.6vw,122px) 0}
-h2{font-size:clamp(38px,4.1vw,64px);line-height:1.05;letter-spacing:-.056em;font-weight:500;margin:22px 0 0;text-wrap:balance}
-h3{font-size:clamp(23px,1.85vw,30px);font-weight:500;letter-spacing:-.04em;margin-bottom:14px}
+h2{font-size:clamp(36px,3.65vw,55px);line-height:1.1;letter-spacing:-.052em;font-weight:720;margin:22px 0 0;text-wrap:balance}
+h3{font-size:clamp(22px,1.78vw,28px);font-weight:710;line-height:1.2;letter-spacing:-.04em;margin-bottom:14px}
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:52px}
 article{border-top:1px solid var(--linha);padding-top:34px}
 article svg{width:46px;fill:none;stroke:#11674e;stroke-width:1.7;margin-bottom:34px}
@@ -43,10 +56,10 @@ li{position:relative;counter-increment:passo;padding:0 0 32px 58px}
 li:not(:first-child){border-top:1px solid var(--linha);padding-top:32px}
 li:last-child{padding-bottom:0}
 li:before{content:counter(passo,decimal-leading-zero);position:absolute;left:0;font:16px/1.8 monospace;color:#13614b}
-.lab{background:#ddf4e9}
+.lab{background:#e3f1ed}
 .lab h2{margin-bottom:26px}
 .lab p{max-width:30em}
-.exemplo{padding:clamp(24px,3.2vw,52px);background:var(--papel);border-radius:20px}
+.exemplo{padding:clamp(24px,3.2vw,52px);background:var(--papel);border-radius:8px}
 .exemplo h3{margin:12px 0 30px}
 details{border-top:1px solid var(--linha)}
 summary{cursor:pointer;padding:19px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;letter-spacing:-.025em}
@@ -63,7 +76,6 @@ footer .logo{margin-right:auto}
   article svg{position:absolute;left:0}
   .dupla{grid-template-columns:1fr;gap:42px}
   .lab p{max-width:unset}
-  .hero{grid-template-columns:53% 47%}
   .hero .tag{font-size:10px}
 }
 @media(max-width:720px){
@@ -73,10 +85,10 @@ footer .logo{margin-right:auto}
   .externo{font-size:14px;padding:8px 15px;gap:10px}
   nav{order:3;justify-content:space-between;width:100%;font-size:14px}
   .hero{display:block;padding:52px 0 14px}
-  h1{font-size:clamp(44px,13.55vw,78px);margin:24px 0}
+  h1{font-size:min(13.55vw,78px);margin:24px 0}
   .intro{font-size:17px}
   .cta{margin-top:26px;padding:14px 21px}
-  .arte{aspect-ratio:1.2;max-width:420px;margin:20px auto 0}
+  .arte{aspect-ratio:1.1;max-width:420px;margin:20px auto 0}
   canvas{width:100%;left:50%}
   .grade{margin-top:36px}
   article{padding-left:0}

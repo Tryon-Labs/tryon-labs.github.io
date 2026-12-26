@@ -5,11 +5,12 @@ const {sin,cos,PI} = Math;
 const volta = 2*PI;
 ctx.translate(720,720);
 ctx.globalCompositeOperation = 'lighter';
-ctx.lineWidth = 1.5;
-for (let i=0; i<230; i++) {
-  const v = i/229;
-  const cor = Math.round(114+113*v);
-  ctx.strokeStyle = 'rgba('+Math.round(24+84*v)+','+cor+','+(177-18*v)+','+(0.41+0.18*cos(8*PI*v))+')';
+ctx.lineWidth = 1.8;
+const linhas = 114;
+for (let i=0; i<linhas; i++) {
+  const v = i/(linhas-1);
+  const cor = Math.round(123+110*v);
+  ctx.strokeStyle = `rgba(69,${cor},175,${0.54+0.15*cos(6*PI*v)})`;
   ctx.beginPath();
   for (let j=0; j<=900; j++) {
     const u = j*volta/900;
