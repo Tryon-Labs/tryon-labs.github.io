@@ -51,6 +51,7 @@ nav a:hover{color:var(--azul)}
 }
 .tag,small{font:700 11px/1.5 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo)}
 .tag{gap:14px}
+.hero .tag{text-wrap:balance}
 .tag:before{content:"";height:2px;width:32px;background:currentColor}
 h1{font-size:min(6.55vw,96px);line-height:1.035;font-weight:790;letter-spacing:-.055em;margin:24px 0}
 h1 span{color:var(--azul);background:linear-gradient(105deg,#3456de,#6446df);background-clip:text;-webkit-text-fill-color:transparent}
