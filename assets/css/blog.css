@@ -39,6 +39,11 @@ a.principal .ilustra{order:2}
 .sumario a:hover,.texto a{color:var(--azul)}
 .texto p{font-size:clamp(17px,1.45vw,19px);line-height:1.76;color:#344366;letter-spacing:-.01em}
 .texto strong{color:var(--tinta)}
+.cenarios{margin:28px 0;border-bottom:1px solid var(--linha)}
+.cenarios summary{font-weight:630;line-height:1.5}
+.cenarios details[open] summary{color:var(--azul)}
+.cenarios details p{padding-right:18px}
+.cenarios summary:after{font-size:23px;line-height:1.2}
 .texto>p+p{margin-top:1.1em}
 .texto>p:first-child{font-size:clamp(21px,1.85vw,25px);line-height:1.52;letter-spacing:-.023em;color:var(--tinta)}
 .texto h2{font-size:clamp(28px,2.5vw,36px);margin:1.55em 0 .58em;line-height:1.18;scroll-margin-top:30px;letter-spacing:-.04em;text-wrap:pretty}
@@ -82,6 +87,12 @@ th{background:var(--suave);color:var(--tinta)}
   th,td{padding:11px 5px;font-size:14px}
   .simulador fieldset{grid-template-columns:1fr;gap:15px}
   .metadados,.autoria{font-size:13px}
+}
+@media(min-width:651px){
+  .lista>.chamada:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:48% 1fr;column-gap:4%;align-content:center}
+  .lista>.chamada:last-child:nth-child(odd) img{grid-row:1/4;align-self:center}
+  .lista>.chamada:last-child:nth-child(odd) .metadados{align-self:end;margin-top:0}
+  .lista>.chamada:last-child:nth-child(odd) h3{align-self:center}
 }
 @media print{
   header,footer,.sumario,.seguinte,.convite,.voltar,.ilustra,.simulador button{display:none}

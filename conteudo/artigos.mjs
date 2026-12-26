@@ -1,6 +1,22 @@
 // A ordem define o destaque do blog e as leituras seguintes.
 export const artigos = [
   {
+    slug: 'seguranca-e-ia',
+    tema: 'Segurança e IA',
+    titulo: 'Segurança e IA — como preparar sua equipe para o novo normal?',
+    resumo: 'Dá para analisar atrasos sem enviar a planilha de clientes? Veja como limitar acessos, conferir pedidos suspeitos e agir se um arquivo for compartilhado por engano.',
+    convite: 'Sua equipe sabe o que pode compartilhar com a IA?',
+    imagem: 'escudo',
+    data: '2026-12-26',
+    fontes: [
+      ['Centro Australiano de Segurança Cibernética · IA em pequenas empresas (PDF em inglês)', 'https://www.cyber.gov.au/sites/default/files/2025-12/artificial_intelligence_for_small_business.pdf'],
+      ['OWASP · Como limitar a autonomia de assistentes de IA (em inglês)', 'https://genai.owasp.org/llmrisk/llm062025-excessive-agency/'],
+      ['Polícia Civil do RS · Golpe da clonagem de voz por IA (PDF)', 'https://admin.pc.rs.gov.br/upload/arquivos/202601/09095732-cartilha-de-golpes-1.pdf#page=17'],
+      ['GitHub · Como proteger e revogar chaves de acesso', 'https://docs.github.com/pt/get-started/learning-to-code/storing-your-secrets-safely'],
+      ['ANPD · Comunicação de incidente de segurança', 'https://www.gov.br/anpd/pt-br/anpd/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis'],
+    ],
+  },
+  {
     slug: 'ia-na-triagem',
     tema: 'IA aplicada',
     titulo: 'Chegou um pedido pelo WhatsApp. Onde a IA pode ajudar?',

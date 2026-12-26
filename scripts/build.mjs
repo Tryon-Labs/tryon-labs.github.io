@@ -23,6 +23,7 @@ const blog = gerarBlog(root, html);
 const publicos = new Set([...files, ...blog.keys()]);
 const origem = 'https://tryonflow.com';
 const fontes = new Set(['www.nist.gov', 'www.gov.br', 'miro.com', 'www.drawio.com',
+  'www.cyber.gov.au', 'genai.owasp.org', 'admin.pc.rs.gov.br', 'docs.github.com',
   'www.bizagi.com', 'docs.aws.amazon.com', 'sre.google', 'learn.microsoft.com']);
 const paginas = new Map([['index.html', html], ...[...blog].filter(([f]) => f.endsWith('.html'))]);
 for (const [arquivo, texto] of paginas) {

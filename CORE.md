@@ -10,6 +10,7 @@ Ajudamos empresas a melhorar o caminho inteiro de um pedido, de uma informação
 | Alguém copia os mesmos dados em três telas | Integrar ferramentas, automatizar tarefas e criar workflows | Minutos de trabalho por pedido, falhas e duplicações |
 | Uma planilha virou o único controle da operação | Projetar sistemas sob medida, portais, sites e aplicações | Acompanhamento de casos, rastreabilidade e adoção |
 | Pessoas gastam o dia lendo textos parecidos | Testar IA para extrair, classificar ou preparar rascunhos sob revisão | Tempo incluindo revisão, erros por tipo e custo por caso |
+| A equipe tem dúvidas sobre o uso de IA com dados da empresa | Mapear dados e permissões, limitar acessos, definir aprovações e ensaiar a resposta a incidentes | Casos em que o time consegue realizar a tarefa usando apenas os dados autorizados |
 | A operação para sem que o time saiba onde | Consultoria em tecnologia, arquitetura, infraestrutura e confiabilidade | Tempo até detectar e recuperar a jornada do cliente |
 
 ## Como decidir

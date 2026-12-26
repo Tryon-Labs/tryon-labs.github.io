@@ -16,7 +16,7 @@ Execute `node scripts/build.mjs` com Node.js 22 ou posterior. O processo valida 
 
 1. Registre os dados e as fontes em `conteudo/artigos.mjs`. O primeiro artigo aparece em destaque. Use uma data ISO e um endereço curto e estável.
 2. Escreva o corpo em `conteudo/<slug>.html`. Use parágrafos e subtítulos `<h2 id="identificador">Título</h2>` para compor o sumário. Revise fontes novas antes de autorizar seus domínios no build.
-3. Escolha uma ilustração de `scripts/capas.mjs`. O arquivo `scripts/blog.mjs` monta o índice, os artigos e o sitemap. Para trocar as três chamadas da página inicial, edite `#leituras` em `index.html`.
+3. Escolha uma ilustração de `scripts/capas.mjs`. O arquivo `scripts/blog.mjs` monta o índice, os artigos e o sitemap. Para trocar as chamadas da página inicial, edite `#leituras` em `index.html`.
 4. Execute o build e teste o menu, a leitura, as referências, o contato e o Discovery. Em caso de mudança de endereço, cuide também dos links antigos e dos arquivos gerados anteriormente. Não edite `dist/` à mão.
 
 ## Publicação

@@ -1,5 +1,6 @@
 // Vetores decorativos gerados no build. Nenhum desenho ou script externo.
 const paletas = {
+  escudo: ['#102858', '#5ee2d6', '#6484ff'],
   conversa: ['#e3e7ff', '#3b4def', '#8253ed'],
   mapa: ['#d3f5f0', '#057b84', '#10baa1'],
   tempo: ['#ffe8d9', '#d85135', '#ff934c'],
@@ -9,6 +10,15 @@ const paletas = {
 const repetir = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join('');
 const brilho = (x, y, r) => `<path transform="translate(${x} ${y}) scale(${r / 40})" d="M0-40Q4-4 40 0Q4 4 0 40Q-4 4-40 0Q-4-4 0-40" fill="url(#cor)"/>`;
 const formas = {
+  escudo: `<g filter="url(#sombra)">
+    <path d="M320 42Q384 83 452 91V165Q452 271 320 340Q188 271 188 165V91Q256 83 320 42Z" fill="url(#cor)" stroke="#c7fcff" stroke-width="4"/>
+    <path d="M320 69Q375 102 427 111V165Q427 252 320 311Q213 252 213 165V111Q265 102 320 69Z" fill="#162f69" stroke="white" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M320 69Q375 102 427 111V165Q427 252 320 311Z" fill="#4066ae" opacity=".4"/>
+    <path d="M285 175V150a35 35 0 0 1 70 0v25" fill="none" stroke="white" stroke-width="14"/>
+    <rect x="258" y="163" width="124" height="88" rx="17" fill="white"/>
+    <path d="M320 204V223" stroke="#264483" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="320" cy="199" r="13" fill="#264483"/>
+  </g>${brilho(499,105,38)}${brilho(537,151,16)}${brilho(143,257,26)}`,
   conversa: `<g filter="url(#sombra)">
     <g transform="rotate(-8 284 162)">
       <path d="M155 107Q155 72 190 72H366Q401 72 401 107V190Q401 225 366 225H245L190 262V225Q155 225 155 190Z" fill="white"/>
