@@ -1,0 +1,66 @@
+// A ordem define o destaque do blog e as leituras seguintes.
+export const artigos = [
+  {
+    slug: 'ia-na-triagem',
+    tema: 'IA aplicada',
+    titulo: 'Chegou um pedido pelo WhatsApp. Onde a IA pode ajudar?',
+    resumo: 'Uma mensagem, dois prazos e várias perguntas em aberto. Veja como testar a triagem com IA sem prometer ao cliente o que a equipe ainda precisa conferir.',
+    convite: 'Quer testar a IA em uma etapa do seu atendimento?',
+    imagem: 'conversa',
+    data: '2026-12-26',
+    fontes: [
+      ['Governo Digital · Guia de boas práticas de IA generativa', 'https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/inteligencia-artificial/publicacoes/guia-ia-generativa'],
+      ['NIST · Gestão de riscos da IA generativa', 'https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence'],
+    ],
+  },
+  {
+    slug: 'ferramentas-para-mapear-processos',
+    tema: 'Mapeamento de processos',
+    titulo: 'Miro, draw.io ou Bizagi? Como escolher a ferramenta para mapear processos',
+    resumo: 'Acompanhe um orçamento que ficou parado por quase cinco horas e veja qual ferramenta usar em cada etapa do mapeamento.',
+    convite: 'Em qual etapa os pedidos da sua equipe ficam parados?',
+    imagem: 'mapa',
+    data: '2026-12-26',
+    fontes: [
+      ['Miro · Modelo de mapa de processos em raias', 'https://miro.com/pt/modelos/wow-process-map/'],
+      ['draw.io · Fluxogramas com raias', 'https://www.drawio.com/docs/diagram-types/swimlane-diagrams/'],
+      ['Bizagi · Modelagem de processos com BPMN', 'https://www.bizagi.com/pt/plataforma/modeler'],
+    ],
+  },
+  {
+    slug: 'o-que-automatizar-primeiro',
+    tema: 'Automação',
+    titulo: 'O que automatizar primeiro? Faça a conta antes de escolher',
+    resumo: 'Simule quanto tempo a equipe pode recuperar por mês e descubra como as exceções e a manutenção mudam a conta.',
+    convite: 'Quer comparar duas tarefas antes de investir em automação?',
+    imagem: 'tempo',
+    data: '2026-12-26',
+    calculadora: true,
+    fontes: [],
+  },
+  {
+    slug: 'pedido-sumiu-na-integracao',
+    tema: 'Infraestrutura e integrações',
+    titulo: 'O site está no ar. Então, por que o pedido sumiu?',
+    resumo: 'Siga a viagem de uma compra até a expedição e descubra como identificar uma falha antes que o cliente precise ligar.',
+    convite: 'Seu time descobre as falhas pelo telefone?',
+    imagem: 'sinal',
+    data: '2026-12-26',
+    fontes: [
+      ['Google SRE · Monitoramento de sistemas distribuídos', 'https://sre.google/sre-book/monitoring-distributed-systems/'],
+      ['AWS · Como evitar efeitos duplicados em novas tentativas', 'https://docs.aws.amazon.com/pt_br/wellarchitected/latest/framework/rel_prevent_interaction_failure_idempotent.html'],
+    ],
+  },
+  {
+    slug: 'planilha-ou-sistema',
+    tema: 'Sistemas sob medida',
+    titulo: 'Quando a planilha precisa virar um sistema?',
+    resumo: 'Uma agenda de instalações ajuda a decidir entre melhorar a planilha, integrar uma ferramenta ou desenvolver uma aplicação.',
+    convite: 'Sua operação depende de uma planilha que só uma pessoa entende?',
+    imagem: 'camadas',
+    data: '2026-12-26',
+    fontes: [
+      ['Microsoft Learn · Planejamento de um aplicativo a partir do problema de negócio', 'https://learn.microsoft.com/pt-br/training/modules/plan-app-project/'],
+    ],
+  },
+];

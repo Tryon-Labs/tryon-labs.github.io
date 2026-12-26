@@ -1,6 +1,6 @@
 # TryonFlow
 
-Página institucional e Tryon Discovery em [tryonflow.com](https://tryonflow.com/). O site usa HTML, CSS e JavaScript sem dependências em tempo de execução.
+Página institucional, [blog](https://tryonflow.com/blog/) e Tryon Discovery em [tryonflow.com](https://tryonflow.com/). O site usa HTML, CSS e JavaScript sem dependências em tempo de execução. Consulte os [princípios de serviço e conteúdo](./CORE.md).
 
 ## Desenvolvimento
 
@@ -10,7 +10,14 @@ Página institucional e Tryon Discovery em [tryonflow.com](https://tryonflow.com
 - `assets/img` e `assets/fontes` contêm as imagens, as fontes locais e as respectivas licenças.
 - `_headers` define as políticas HTTP aplicadas pelo Cloudflare Pages.
 
-Execute `node scripts/build.mjs` com Node.js 22 ou posterior. O processo valida as referências e prepara `dist/` com uma lista explícita de arquivos. Para testar localmente, abra `dist/index.html` ou sirva apenas o diretório `dist/`. Um servidor estático comum não aplica as regras de `_headers`.
+Execute `node scripts/build.mjs` com Node.js 22 ou posterior. O processo valida os links e prepara `dist/` com uma lista explícita de arquivos. Para navegar pelo blog localmente, sirva apenas `dist/` na raiz de um servidor HTTP com suporte a `index.html` por diretório. Um servidor estático comum não aplica as regras de `_headers`.
+
+## Publicar um artigo
+
+1. Registre os dados e as fontes em `conteudo/artigos.mjs`. O primeiro artigo aparece em destaque. Use uma data ISO e um endereço curto e estável.
+2. Escreva o corpo em `conteudo/<slug>.html`. Use parágrafos e subtítulos `<h2 id="identificador">Título</h2>` para compor o sumário. Revise fontes novas antes de autorizar seus domínios no build.
+3. Escolha uma ilustração de `scripts/capas.mjs`. O arquivo `scripts/blog.mjs` monta o índice, os artigos e o sitemap. Para trocar as três chamadas da página inicial, edite `#leituras` em `index.html`.
+4. Execute o build e teste o menu, a leitura, as referências, o contato e o Discovery. Em caso de mudança de endereço, cuide também dos links antigos e dos arquivos gerados anteriormente. Não edite `dist/` à mão.
 
 ## Publicação
 

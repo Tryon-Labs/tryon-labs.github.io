@@ -106,7 +106,13 @@ h3{font-size:clamp(22px,1.78vw,28px);font-weight:710;line-height:1.2;letter-spac
 }
 article svg{width:54px;fill:none;stroke:var(--azul);stroke-width:2.2;margin-bottom:24px;padding:12px;background:var(--suave);border-radius:15px}
 .dupla{display:grid;grid-template-columns:44% 49%;justify-content:space-between}
-#quem-somos,#duvidas{border-top:1px solid var(--linha)}
+#quem-somos,#duvidas,#leituras{border-top:1px solid var(--linha)}
+.ver-blog{display:inline-block;margin-top:26px;color:var(--azul);font-weight:660;padding:8px 0}
+.pautas a{display:flex;align-items:center;justify-content:space-between;gap:20px;font:720 clamp(19px,1.6vw,24px)/1.35 Manrope,Arial,sans-serif;letter-spacing:-.03em}
+.pautas a+a{margin-top:24px;border-top:1px solid var(--linha);padding-top:24px}
+.pautas small{display:block;margin-bottom:7px}
+.pautas [aria-hidden]{font:26px Arial,sans-serif;color:var(--azul)}
+.pautas a:hover{color:var(--azul);text-decoration:none}
 #quem-somos p+p{margin-top:18px}
 ol{list-style:none;counter-reset:passo;padding:0}
 li{position:relative;counter-increment:passo;padding:0 0 32px 58px}
@@ -134,6 +140,16 @@ footer{color:white;background:#14204a}
 footer img{filter:brightness(0) invert(1)}
 footer .wrap{border-top:1px solid #ffffff26;padding:50px 0;font-size:15px;flex-wrap:wrap}
 footer .logo{margin-right:auto}
+nav .curto{display:none}
+@media(max-width:1000px){
+  nav{gap:13px}
+  nav a[href$="#laboratorio"] span{display:none}
+  nav a[href$="#laboratorio"]::first-letter{text-transform:uppercase}
+}
+@media(max-width:400px){
+  nav a[href$="#quem-somos"] span:first-child{display:none}
+  nav .curto{display:inline}
+}
 @media(max-width:890px){
   .grade{grid-template-columns:1fr;gap:18px}
   .grade article{padding:26px 26px 26px 100px;position:relative}

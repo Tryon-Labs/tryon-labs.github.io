@@ -1,0 +1,26 @@
+<p>“Oi! Consegue fazer igual ao do mês passado? Agora são 40, pra sexta. Tem como me passar o valor ainda hoje?”</p>
+<p>Se você atende pelo WhatsApp, talvez já tenha recebido algo parecido. O cliente sabe exatamente do que está falando. Quem acabou de assumir o plantão precisa descobrir o que são os 40, qual foi o pedido anterior e a qual sexta-feira ele se refere.</p>
+<p>Nesse exemplo fictício, a primeira tarefa que daríamos à inteligência artificial é bem pequena. <strong>Separar o que a pessoa disse daquilo que a equipe ainda precisa confirmar.</strong></p>
+
+<h2 id="rascunho">Como seria um bom rascunho?</h2>
+<p>Imagine uma gráfica. Na tela de quem atende, ao lado da mensagem original, poderia aparecer este resumo.</p>
+<blockquote>
+  <p><strong>Pedido de orçamento.</strong> Quantidade informada de 40. O cliente pediu o preço hoje e mencionou sexta para a entrega.</p>
+  <p><strong>Falta confirmar.</strong> Qual é o material, qual é a referência do pedido anterior e qual é a data de entrega?</p>
+  <p><strong>Sugestão de resposta.</strong> “Oi! Você consegue me mandar o número do último pedido e confirmar a data da entrega? Assim eu confiro o material e o prazo com a produção.”</p>
+</blockquote>
+<p>Percebeu que o cliente fez dois pedidos com prazos diferentes? Mandar o orçamento hoje é uma coisa. Entregar o material na sexta é outra. Um campo genérico chamado “prazo” já criaria confusão, mesmo que a IA lesse tudo certo.</p>
+
+<h2 id="teste">Uma instrução para testar com a equipe</h2>
+<p>Em uma ferramenta aprovada pela empresa, experimente com a mensagem fictícia do início. Use a instrução abaixo e compare o resultado com o que a pessoa do atendimento escreveria.</p>
+<blockquote><p>Leia a mensagem como um pedido de cliente. Liste os fatos explícitos e separe o prazo da resposta do prazo de entrega. Para cada informação ausente, escreva “a confirmar”. Mostre uma frase da mensagem que sustente cada prazo. Sugira uma pergunta curta. Use apenas o texto recebido. Deixe a consulta aos cadastros e a confirmação de preços e datas para a equipe.</p></blockquote>
+<p>Agora acrescente “na verdade, pode deixar, já resolvi”. Se o resumo continuar pedindo um orçamento, você encontrou um caso que precisa entrar no teste. Experimente também uma correção de quantidade e uma mensagem com dois produtos.</p>
+
+<h2 id="limites">Quem pode confirmar o pedido?</h2>
+<p>No piloto, deixe o sistema apenas preparar o rascunho. Uma pessoa lê o original, corrige o texto e decide se envia. O preço vem da tabela válida e o prazo depende da capacidade da produção. Mantenha os acessos para alterar pedidos e enviar mensagens fora dessa etapa.</p>
+<p>Comece com conversas inventadas. Antes de usar mensagens reais, reveja com os responsáveis quais dados a ferramenta recebe, onde ficam armazenados e quem terá acesso. Remova o que não for necessário. O cuidado vale também para anexos e capturas de tela.</p>
+
+<h2 id="decisao">Como saber se vale continuar?</h2>
+<p>Separe casos simples, ambíguos e cancelados. Reserve alguns que ninguém usou para ajustar a instrução. Compare a leitura manual, um formulário curto e a IA com revisão. Cronometre até o atendente ter uma resposta pronta para enviar, incluindo as correções.</p>
+<p>Conte à parte os erros que mudariam o negócio, como prometer uma data ou ignorar um cancelamento. Se a resposta sai mais rápido, mas o atendente precisa conferir cada campo em três telas, talvez a melhor entrega seja trazer o histórico para a mesma tela.</p>
+<p>É esse tipo de comparação que fazemos na TryonFlow antes de conectar a IA ao atendimento. Às vezes, duas perguntas melhores na entrada já resolvem boa parte da fila.</p>

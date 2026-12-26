@@ -1,0 +1,28 @@
+<p>Todo fim de tarde, alguém abre o e-mail, baixa uma lista de pedidos e copia os dados para o sistema de entregas. São poucos minutos por pedido. Quando chega sexta, o cadastro só termina depois do expediente.</p>
+<p>Antes de pedir uma integração entre os dois sistemas, acompanhe uma rodada. Em que momento a pessoa está digitando o que já existe? Em que momento ela para, lembra de uma combinação com o cliente e muda a entrega?</p>
+<p>Essas duas partes merecem tratamentos diferentes. O endereço pode vir do cadastro. Já a mudança de última hora precisa chegar a quem decide a rota.</p>
+
+<h2 id="conta">Quanto tempo está em jogo?</h2>
+<p>Use uma semana representativa ou conte um mês inteiro. No exemplo fictício abaixo, a equipe recebe 240 pedidos mensais. Hoje leva seis minutos por pedido. Com os dados preenchidos, estima que ainda vai gastar dois minutos conferindo cada um.</p>
+<div class="simulador" data-calculo hidden>
+  <fieldset>
+    <legend>Simule uma mudança na rotina</legend>
+    <label>Pedidos por mês<input type="number" inputmode="numeric" min="1" max="1000000" value="240" step="1" autocomplete="off"></label>
+    <label>Minutos hoje por pedido<input type="number" min="0" max="1440" value="6" step="any" autocomplete="off"></label>
+    <label>Minutos depois, com revisão<input type="number" min="0" max="1440" value="2" step="any" autocomplete="off"></label>
+    <label>Horas de manutenção por mês<input type="number" min="0" max="10000" value="3" step="any" autocomplete="off"></label>
+  </fieldset>
+  <output aria-live="polite"></output>
+  <button type="button">Restaurar exemplo</button>
+  <p>O cálculo fica no seu navegador. Não salvamos nem enviamos os valores.</p>
+</div>
+<p>A conta é simples. Multiplique o volume pela diferença de minutos, divida por 60 e desconte as horas mensais de manutenção. Nesse cenário, os quatro minutos de diferença somam 16 horas. Se alguém dedicar três horas para manter o fluxo, restam <strong>13 horas por mês</strong> para outras tarefas.</p>
+<p>Isso é uma estimativa de capacidade. Para decidir se a conta fecha em reais, inclua implantação, licenças, treinamento e suporte. Se a pessoa vai usar as horas para atender melhor, defina também o que observar, como o número de pedidos prontos antes da coleta.</p>
+
+<h2 id="excecoes">E quando a entrega foge do padrão?</h2>
+<p>Imagine que, dos 240 pedidos, 60 precisem continuar no processo antigo. Refazendo a conta só com os 180 restantes, sobram nove horas mensais depois da manutenção. É uma diferença relevante para escolher o tamanho do projeto.</p>
+<p>Se os casos especiais exigirem mais trabalho do que hoje, desconte esse esforço também. Uma fila de exceções sem responsável vira mais uma lista para alguém conferir às seis da tarde.</p>
+
+<h2 id="piloto">Onde começar na segunda-feira</h2>
+<p>Escolha uma rota, um responsável e um horário de corte. Durante o primeiro teste, deixe a integração preparar a lista e peça ao time que compare com a versão manual antes de liberar a coleta. Registre divergências, pedidos esquecidos e minutos de conferência.</p>
+<p>Se o maior atraso vier de uma aprovação que só acontece às 17h, experimente mudar o horário primeiro. Na TryonFlow, usamos esse teste para decidir se vale configurar o sistema atual, integrar as duas ferramentas ou redesenhar uma parte do processo.</p>

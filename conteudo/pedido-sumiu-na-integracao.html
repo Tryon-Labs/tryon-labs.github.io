@@ -1,0 +1,25 @@
+<p>“Já paguei, mas o meu pedido não aparece.”</p>
+<p>O suporte abre o painel. A loja está no ar, o banco de dados responde e o pagamento foi aprovado. A expedição procura o pedido pelo número e não encontra nada. Alguém pergunta se pode apertar o botão de reenviar.</p>
+<p>Nesse exemplo fictício, a resposta depende de uma pergunta bem concreta. <strong>O pedido não chegou ou chegou e a confirmação se perdeu?</strong> Uma nova tentativa feita às cegas pode colocar duas caixas no caminhão.</p>
+
+<h2 id="caminho">Siga o pedido, não só o servidor</h2>
+<p>Vamos chamar o pedido de P-42. Queremos poder acompanhar essa referência ao passar pela loja, pela fila de integração e pelo sistema de expedição. Uma linha do tempo útil caberia em um bilhete.</p>
+<blockquote>
+  <p><strong>10h01</strong> · A loja confirmou o pagamento de P-42.</p>
+  <p><strong>10h02</strong> · A integração enviou a solicitação de expedição.</p>
+  <p><strong>10h03</strong> · O prazo para receber a resposta terminou.</p>
+</blockquote>
+<p>O último evento diz o que a integração sabe. Ele não revela o que a expedição fez. Antes de reenviar, procure o registro no destino pela referência do pedido. Se houver uma remessa, reconcilie os estados. Se a consulta for inconclusiva, separe o caso para conferência.</p>
+<p>Para montar essa trilha, bastam referências internas, horários e estados em muitos casos. Evite jogar endereços, conversas e dados de pagamento nos registros técnicos.</p>
+
+<h2 id="repeticao">Uma nova tentativa pode virar uma segunda entrega?</h2>
+<p>A equipe de engenharia pode combinar com o sistema de destino um identificador para cada operação. Se a mesma solicitação chegar de novo, o destino reconhece a tentativa e devolve o resultado já registrado. É a ideia de <strong>idempotência</strong>.</p>
+<p>Um detalhe de negócio muda o desenho. Se P-42 for entregue em duas remessas legítimas, usar apenas o código do pedido pode bloquear a segunda. A referência precisa distinguir cada remessa e continuar a mesma quando se repete a tentativa daquela remessa. O destino precisa registrar e respeitar essa regra, inclusive se duas tentativas chegarem juntas.</p>
+
+<h2 id="alerta">O alerta que interessa à expedição</h2>
+<p>Além de acompanhar erros e tempo de resposta dos serviços, meça a idade do pedido pago mais antigo que ainda deveria ter chegado à expedição. Tire da conta as encomendas agendadas e as que aguardam aprovação legítima.</p>
+<p>Combine o limite com a operação. Se a coleta sai às 16h, descobrir a fila às 16h05 custa uma viagem. Um alerta útil chega a quem consegue agir, com tempo para consultar o destino e recuperar o pedido.</p>
+
+<h2 id="ensaio">Como testar sem despachar uma caixa</h2>
+<p>Em ambiente de teste, simule uma confirmação perdida depois de gravar a remessa. Repita a solicitação. Confira se existe uma única remessa, se o suporte vê o estado correto e se o alerta desaparece ao normalizar a fila. Em seguida, simule uma segunda remessa válida.</p>
+<p>É assim que aproximamos infraestrutura e operação numa revisão técnica da TryonFlow. Quem atende o cliente precisa conseguir responder “onde está o pedido?” mesmo no dia em que a integração falha.</p>
