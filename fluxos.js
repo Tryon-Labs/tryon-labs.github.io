@@ -1,165 +1,147 @@
+// Conexões do fluxo Tryon validado no Archify 3.4.0
+const caminhosTryon = [["inception","discovery"],["discovery","mapping"],["mapping","design"],["design","site"],["design","app"],["design","eco"],["site","live"],["app","live"],["eco","live"],["design","discovery"]];
 (() => {
-  const cenarios = {
-    pedidos: {
-      titulo: 'Do pagamento à expedição',
-      alternativa: 'Simular falta de estoque',
-      inicio: ['cartao', 'Pedido pago'],
-      antes: [['mensagem', 'Cobrar confirmação'], ['tabela', 'Copiar para a planilha'], ['caixa', 'Separar o pedido']],
-      depois: [['sincronia', 'Atualizar vendas'], ['estoque', 'Conferir estoque'], ['caixa', 'Iniciar separação']],
-      final: 'O pagamento inicia a separação sem esperar que alguém copie os dados do pedido.',
-      excecao: {
-        antes: [['mensagem', 'Cobrar confirmação'], ['tabela', 'Copiar para a planilha'], ['alerta', 'Descobrir a falta na separação']],
-        depois: [['sincronia', 'Atualizar vendas'], ['estoque', 'Detectar item em falta'], ['pessoa', 'Avisar o responsável']],
-        final: 'O sistema identifica a falta antes da separação e encaminha apenas a pendência para a equipe.'
-      }
-    },
-    atendimento: {
-      titulo: 'Da solicitação de troca à resposta',
-      alternativa: 'Simular troca fora do prazo',
-      inicio: ['mensagem', 'Cliente pede troca'],
-      antes: [['pessoa', 'Repassar entre filas'], ['busca', 'Procurar a política'], ['envio', 'Escrever a resposta']],
-      depois: [['ia', 'IA resume o pedido'], ['documento', 'Sugerir resposta com a fonte'], ['pessoa', 'Atendente revisa e envia']],
-      final: 'A IA reúne o contexto e sugere uma resposta. O atendente confere a regra antes de enviar.',
-      excecao: {
-        antes: [['pessoa', 'Repassar entre filas'], ['busca', 'Verificar datas à mão'], ['mensagem', 'Pedir análise por mensagem']],
-        depois: [['ia', 'IA identifica a troca'], ['alerta', 'Detectar prazo vencido'], ['pessoa', 'Encaminhar para análise']],
-        final: 'O responsável recebe a exceção com o histórico e as datas. A decisão continua com uma pessoa.'
-      }
-    },
-    engenharia: {
-      titulo: 'Da mudança na API à publicação',
-      alternativa: 'Simular mudança incompatível',
-      inicio: ['codigo', 'API alterada'],
-      antes: [['pessoa', 'Pedir revisão manual'], ['busca', 'Conferir campos à mão'], ['nuvem', 'Publicar a versão']],
-      depois: [['teste', 'Iniciar testes'], ['documento', 'Validar compatibilidade'], ['nuvem', 'Liberar a publicação']],
-      final: 'O time troca conferências repetidas por testes que verificam a integração a cada mudança.',
-      excecao: {
-        antes: [['nuvem', 'Publicar sem testar'], ['alerta', 'Pedidos param de entrar'], ['busca', 'Investigar em produção']],
-        depois: [['teste', 'Iniciar testes'], ['busca', 'Identificar o campo alterado'], ['bloqueio', 'Bloquear a publicação']],
-        final: 'O teste mostra o campo incompatível e impede que a alteração interrompa os pedidos em produção.'
-      }
-    }
-  };
-
-  const desenhos = {
-    cartao: 'M2 5h20v14H2zM2 10h20M6 15h4',
-    mensagem: 'M3 4h18v13H9l-6 4V4Zm4 5h10M7 13h6',
-    tabela: 'M3 3h18v18H3zM3 9h18M3 15h18M10 9v12',
-    caixa: 'm12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M3 7l9 5v10M7.5 4.5l9 5V14',
-    sincronia: 'M21 4v6h-6M3 20v-6h6M21 10a9 9 0 0 0-16-4M3 14a9 9 0 0 0 16 4',
-    estoque: 'M3 3h18v18H3zM3 12h18M8 7h8M8 16h8',
-    alerta: 'M12 2 1 21h22ZM12 9v5m0 3v.2',
-    pessoa: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0',
-    busca: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
-    envio: 'm2 10 20-8-8 20-3-9-9-3Zm9 3L22 2',
-    ia: 'M10 3c0 6-3 9-8 9 5 0 8 3 8 9 0-6 3-9 8-9-5 0-8-3-8-9Zm9-1v6m-3-3h6m-3 11v5m-2.5-2.5h5',
-    documento: 'M5 2h10l4 4v16H5ZM14 2v5h5M8 12h8m-8 4h6',
-    codigo: 'm7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
-    nuvem: 'M6 18a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8M12 21V11m-4 4 4-4 4 4',
-    teste: 'M9 2h6M10 2v7l-7 12h18L14 9V2M7 15h10',
-    bloqueio: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM6 6l12 12',
-    pausa: 'M8 5v14M16 5v14',
-    tocar: 'M6 4v16l13-8Z'
-  };
-  function icone(nome) {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + desenhos[nome] + '"/></svg>';
-  }
-
-  const painel = document.querySelector('#simulacao');
-  const escolhas = document.querySelector('.cenarios');
-  const trilhas = painel.querySelector('.trilhas');
+  const painel = document.querySelector('.mapa');
+  const quadro = painel.querySelector('.desenho');
+  const svg = quadro.querySelector('.conexoes');
+  const botoes = Array.from(quadro.querySelectorAll('[data-no]'));
+  const nos = new Map(botoes.map(el => [el.dataset.no, el]));
+  const titulo = painel.querySelector('#foco');
+  const texto = painel.querySelector('#explicacao');
+  const abrir = painel.querySelector('#projeto');
   const alternar = painel.querySelector('#reproduzir');
-  const excecao = painel.querySelector('#excecao');
-  const resultado = painel.querySelector('#resultado');
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)');
-  const duracao = 11200;
-  let tempo = 0, ultimo = 0, quadro = 0, visivel = false, pausado = false;
-  let pistas = [];
+  const ns = 'http://www.w3.org/2000/svg';
+  const sequencia = [...nos.keys()];
+  const pausa = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
+  const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>';
+  let atual = 0, escolha = null, parado = reduzir.matches, fim = false, visivel = false, timer;
 
-  function criarPista(tipo, etapas, marcos, fim) {
-    const pista = document.createElement('div');
-    pista.className = 'pista ' + tipo;
-    const titulo = tipo === 'antes' ? 'Antes' : 'Depois';
-    pista.innerHTML = '<div class="legenda"><b>' + titulo + '</b><span></span></div>' +
-      '<ol aria-label="' + titulo + '">' + etapas.map(([desenho, nome]) =>
-        '<li><span class="no">' + icone(desenho) + '</span><span>' + nome + '</span></li>'
-      ).join('') + '</ol>';
-    trilhas.append(pista);
-    return { nos: [...pista.querySelectorAll('li')], estado: pista.querySelector('.legenda span'), marcos, fim };
+  // Usa as caixas reais das etapas para que as rotas acompanhem a tipografia e o dispositivo.
+  function desenhar() {
+    const area = quadro.getBoundingClientRect();
+    const compacto = getComputedStyle(quadro).getPropertyValue('--compacto').trim() === '1';
+    svg.setAttribute('viewBox', '0 0 '+area.width+' '+area.height);
+    const caixa = id => {
+      const r = nos.get(id).getBoundingClientRect();
+      const l = r.left-area.left, t = r.top-area.top;
+      return {l,t,r:l+r.width,b:t+r.height,x:l+r.width/2,y:t+r.height/2};
+    };
+    const linhas = document.createDocumentFragment();
+    const ponta = document.createElementNS(ns,'marker');
+    ponta.id = 'seta-mapa';
+    ponta.setAttribute('viewBox','0 0 10 10');
+    ponta.setAttribute('markerWidth','9');
+    ponta.setAttribute('markerHeight','9');
+    ponta.setAttribute('markerUnits','userSpaceOnUse');
+    ponta.setAttribute('refX','10');
+    ponta.setAttribute('refY','5');
+    ponta.setAttribute('orient','auto');
+    ponta.innerHTML = '<polygon points="0,0 10,5 0,10" fill="#7888e3" stroke="none"/>';
+    linhas.append(ponta);
+    for (const [de,para] of caminhosTryon) {
+      const a = caixa(de), b = caixa(para);
+      const volta = de === 'design' && para === 'discovery';
+      const saida = de === 'design' && !volta;
+      const chegada = para === 'live';
+      let d;
+      if (compacto) {
+        if (volta) d = `M${a.r} ${a.y} h7 q7 0 7 -7 V${b.y+7} q0 -7 -7 -7 H${b.r}`;
+        else if (saida) d = `M${a.x} ${a.b} v9 q0 9 -9 9 H17 q-9 0 -9 9 V${b.y-7} q0 7 7 7 H${b.l}`;
+        else if (chegada) d = `M${a.r} ${a.y} h5 q7 0 7 7 V${b.t-26} q0 9 -9 9 H${b.x+8} q-8 0 -8 8 V${b.t}`;
+        else d = `M${a.x} ${a.b}V${b.t}`;
+      } else if (volta) {
+        d = `M${a.x} ${a.t} v-8 q0 -10 -10 -10 H${b.x+10} q-10 0 -10 10 V${b.t}`;
+      } else if (saida || chegada) {
+        const y = (a.b+b.t)/2, sinal = Math.sign(b.x-a.x);
+        const curva = sinal*12;
+        d = Math.abs(a.x-b.x)<25 ? `M${a.x} ${a.b} L${b.x} ${b.t}` :
+          `M${a.x} ${a.b} V${y-12} q0 12 ${curva} 12 H${b.x-curva} q${curva} 0 ${curva} 12 V${b.t}`;
+      } else d = `M${a.r} ${a.y}H${b.l}`;
+      const path = document.createElementNS(ns,'path');
+      path.setAttribute('d', d);
+      path.dataset.de = de;
+      path.dataset.para = para;
+      path.setAttribute('marker-end','url(#seta-mapa)');
+      if (volta) path.classList.add('retorno');
+      linhas.append(path);
+    }
+    svg.replaceChildren(linhas);
+    iluminar();
   }
 
-  function desenhar() {
-    for (const {nos, estado, marcos, fim} of pistas) {
-      const concluido = tempo >= fim;
-      const indice = marcos.findLastIndex(inicio => tempo >= inicio);
-      const legenda = concluido ? 'Concluído' : 'Etapa ' + (indice + 1) + ' de 4';
-      if (estado.textContent !== legenda) estado.textContent = legenda;
-      nos.forEach((no, i) => {
-        const classe = concluido || i < indice ? 'feito' : i === indice ? 'ativo' : '';
-        if (no.className !== classe) no.className = classe;
-        if (i === indice && i < nos.length - 1) {
-          const fracao = (tempo - marcos[i]) / (marcos[i + 1] - marcos[i]);
-          no.style.setProperty('--fracao', Math.max(0, (fracao - .25) / .75));
-        }
-      });
+  function iluminar() {
+    const id = sequencia[atual];
+    for (const linha of svg.querySelectorAll('path')) {
+      const {de,para} = linha.dataset;
+      const valida = (para === id && !linha.classList.contains('retorno') && (id !== 'live' || !escolha || de === escolha))
+        || (id === 'design' && de === 'design') || (de === id && para === 'live')
+        || (id === 'inception' && de === id);
+      linha.classList.toggle('sinal', valida);
     }
   }
 
-  function animar(agora) {
-    if (ultimo) tempo = Math.min(duracao, tempo + agora - ultimo);
-    ultimo = agora;
-    desenhar();
-    if (tempo === duracao) sincronizar();
-    else quadro = requestAnimationFrame(animar);
+  function tocar() {
+    clearTimeout(timer);
+    const ativo = !parado && !fim;
+    const avanca = ativo && visivel && !document.hidden;
+    alternar.innerHTML = ativo ? pausa+'Pausar' : play+(fim ? 'Rever' : 'Reproduzir');
+    quadro.classList.toggle('rodando', avanca);
+    if (avanca) timer = setTimeout(() => {
+      if (atual === sequencia.length-1) { fim = true; tocar(); }
+      else mostrar(atual+1);
+    }, 5300);
   }
 
-  function sincronizar() {
-    cancelAnimationFrame(quadro);
-    ultimo = 0;
-    const fim = tempo >= duracao;
-    const rodando = !fim && !pausado;
-    painel.classList.toggle('rodando', rodando && visivel && !document.hidden);
-    alternar.innerHTML = rodando ? icone('pausa') + 'Pausar' :
-      icone('tocar') + (fim ? 'Rever' : 'Continuar');
-    desenhar();
-    if (rodando && visivel && !document.hidden) quadro = requestAnimationFrame(animar);
+  function mostrar(indice, manual = false) {
+    atual = indice;
+    const id = sequencia[atual], el = nos.get(id);
+    escolha = manual && el.dataset.assunto ? id : null;
+    abrir.firstChild.textContent = escolha === 'site' ? 'Quero um site ' :
+      escolha === 'app' ? 'Quero uma aplicação ' : escolha === 'eco' ? 'Quero integrar sistemas ' : 'Falar do meu projeto ';
+    titulo.textContent = el.querySelector('strong').textContent;
+    texto.textContent = el.dataset.detalhe;
+    botoes.forEach(no => {
+      no.setAttribute('aria-pressed', String(no === el));
+      no.classList.toggle('escolhido', no === el && manual);
+    });
+    iluminar();
+    tocar();
   }
 
-  function montar() {
-    const exemplo = cenarios[escolhas.querySelector(':checked').id];
-    const fluxo = excecao.checked ? exemplo.excecao : exemplo;
-    painel.querySelector('#processo').textContent = exemplo.titulo;
-    painel.querySelector('.variacao label span').textContent = exemplo.alternativa;
-    resultado.textContent = fluxo.final;
-    trilhas.replaceChildren();
-    // Tempos de ilustração, sem representar prazos reais nem estimativas comerciais.
-    pistas = [
-      criarPista('antes', [exemplo.inicio, ...fluxo.antes], [0, 2400, 6400, 9600], duracao),
-      criarPista('depois', [exemplo.inicio, ...fluxo.depois], [0, 1400, 3000, 4600], 6000)
-    ];
-    tempo = reduzir.matches ? duracao : 0;
-    sincronizar();
-  }
-
+  botoes.forEach((el,i) => el.addEventListener('click', () => {
+    parado = true; fim = false;
+    mostrar(i, true);
+  }));
   function reiniciar() {
-    tempo = 0;
-    pausado = false;
-    sincronizar();
+    parado = false; fim = false; mostrar(0);
   }
   alternar.addEventListener('click', () => {
-    if (tempo >= duracao) return reiniciar();
-    pausado = !pausado;
-    sincronizar();
+    if (fim) return reiniciar();
+    parado = !parado;
+    tocar();
   });
   painel.querySelector('#reiniciar').addEventListener('click', reiniciar);
-  escolhas.addEventListener('change', () => { excecao.checked = false; montar(); });
-  excecao.addEventListener('change', montar);
-  reduzir.addEventListener('change', montar);
-  document.addEventListener('visibilitychange', sincronizar);
-  escolhas.hidden = painel.hidden = false;
-  montar();
+  abrir.addEventListener('click', event => {
+    const botao = document.querySelector('#abrir-contato');
+    if (botao.hidden) return;
+    event.preventDefault();
+    parado = true; tocar();
+    const form = document.querySelector('#form-contato');
+    if (escolha && !form.elements.desafio.value) {
+      form.elements.assunto.value = nos.get(escolha).dataset.assunto;
+      form.elements.assunto.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    botao.click();
+  });
+  reduzir.addEventListener('change', () => { parado = reduzir.matches; tocar(); });
+  document.addEventListener('visibilitychange',tocar);
+  painel.querySelector('.controles').hidden = false;
+  mostrar(0);
+  const observador = new ResizeObserver(desenhar);
+  [quadro,...botoes].forEach(el => observador.observe(el));
   new IntersectionObserver(([entrada]) => {
-    visivel = entrada.isIntersecting;
-    sincronizar();
-  }, {threshold: 0}).observe(trilhas);
+    visivel = entrada.isIntersecting && entrada.intersectionRatio >= .25;
+    tocar();
+  },{threshold:[0,.25]}).observe(quadro);
 })();

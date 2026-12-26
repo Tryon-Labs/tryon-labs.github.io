@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7ff">
-  <title>Tryon Labs — Automação de processos e consultoria técnica</title>
-  <meta name="description" content="Crie fluxos de trabalho, padronize rotinas e automatize tarefas com a Tryon Labs. Trabalhamos com suas equipes de negócio e tecnologia para reduzir esperas e retrabalho.">
+  <title>Tryon Labs — Sites, aplicações e automação de processos</title>
+  <meta name="description" content="De um site simples a um ecossistema com workflows e IA. A Tryon Labs mapeia processos, desenvolve aplicações e orienta equipes técnicas.">
   <link rel="canonical" href="https://tryon-labs.github.io/">
   <link rel="icon" href="marca.svg?v=3" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="fontes/manrope.woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=6">
-  <link rel="stylesheet" href="interacoes.css?v=1">
+  <link rel="stylesheet" href="site.css?v=7">
+  <link rel="stylesheet" href="interacoes.css?v=2">
   <script src="forma.js?v=3" defer></script>
-  <script src="fluxos.js?v=1" defer></script>
+  <script src="fluxos.js?v=2" defer></script>
   <script src="contato.js?v=1" defer></script>
 </head>
 <body id="inicio">
@@ -21,7 +21,7 @@
       <a class="logo" href="#inicio"><img src="marca.svg?v=3" alt="" width="40" height="36">Tryon Labs</a>
       <nav aria-label="Principal">
         <a href="#solucoes">Soluções</a>
-        <a href="#laboratorio">Na prática</a>
+        <a href="#laboratorio">Nosso fluxo</a>
         <a href="#metodo">Método</a>
         <a href="#quem-somos">Quem somos</a>
       </nav>
@@ -31,10 +31,10 @@
       <div>
         <p class="tag">Consultoria em processos e tecnologia</p>
         <h1>Crie fluxos.<br>Padronize.<br><span>Automatize.</span></h1>
-        <p class="intro">Trabalhamos com sua equipe para eliminar etapas desnecessárias, conectar sistemas e usar IA onde ela reduz o trabalho manual.</p>
+        <p class="intro">Criamos sites, aplicações e fluxos de trabalho com IA. Começamos pelo que sua empresa precisa resolver agora.</p>
         <div class="acoes">
           <a class="cta" href="#contato">Falar com a equipe <span aria-hidden="true">→</span></a>
-          <a href="#laboratorio">Ver exemplos <span aria-hidden="true">↓</span></a>
+          <a href="#laboratorio">Ver o fluxo <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="arte" aria-hidden="true">
@@ -46,62 +46,93 @@
   <main>
     <section id="solucoes" class="wrap">
       <p class="tag">Soluções</p>
-      <h2>Onde o trabalho trava hoje?</h2>
+      <h2>O que sua empresa precisa agora?</h2>
       <div class="grade">
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="21" r="16"/><circle cx="28" cy="27" r="16"/><path d="m18 24 4 4 9-10"/></svg>
-          <h3>Cada pessoa faz de um jeito</h3>
-          <p>Desenhamos fluxos de trabalho com regras, responsáveis e prazos. Quem recebe uma solicitação sabe o que conferir, quando agir e para quem encaminhar uma exceção.</p>
+          <h3>Apresentar seu negócio</h3>
+          <p>Criamos sites e landing pages que explicam o que você oferece e facilitam o próximo passo de quem visita, como pedir um orçamento pelo WhatsApp.</p>
         </article>
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 21 11-21 11L3 15Zm-21 20 21 11 21-11M3 33l21 11 21-11"/></svg>
-          <h3>A equipe repete a mesma tarefa</h3>
-          <p>Conectamos as ferramentas que você já usa e criamos aplicações sob medida. A automação atualiza registros e avisa os responsáveis. A IA pode ler documentos e sinalizar divergências.</p>
+          <h3>Simplificar a operação</h3>
+          <p>Mapeamos as tarefas com sua equipe, criamos aplicações e conectamos as ferramentas que você já usa. Cada etapa ganha regras claras e um responsável.</p>
         </article>
         <article>
           <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="10" ry="22" transform="rotate(45 24 24)"/><ellipse cx="24" cy="24" rx="10" ry="22" transform="rotate(-45 24 24)"/><circle cx="24" cy="24" r="3"/></svg>
-          <h3>O time técnico vive apagando incêndios</h3>
+          <h3>Fortalecer seu time técnico</h3>
           <p>Investigamos falhas recorrentes com seus engenheiros. Nossa consultoria ajuda o time a rever a arquitetura, criar testes e definir um padrão de entrega que consiga manter.</p>
         </article>
       </div>
     </section>
     <div class="lab">
-      <section id="laboratorio" class="wrap">
-        <p class="tag">Na prática</p>
-        <h2>Veja o que muda na rotina</h2>
-        <fieldset class="cenarios" hidden>
-          <legend>Escolha um exemplo de processo</legend>
-          <input type="radio" name="cenario" id="pedidos" checked aria-controls="simulacao">
-          <label for="pedidos">Pedidos</label>
-          <input type="radio" name="cenario" id="atendimento" aria-controls="simulacao">
-          <label for="atendimento">Atendimento</label>
-          <input type="radio" name="cenario" id="engenharia" aria-controls="simulacao">
-          <label for="engenharia">Engenharia</label>
-        </fieldset>
-        <div class="simulacao" id="simulacao" hidden>
-          <div class="painel">
-            <div>
-              <small>Simulação de processo</small>
-              <h3 id="processo"></h3>
-            </div>
-            <div class="controles">
+      <section id="laboratorio" class="wrap" aria-labelledby="titulo-mapa">
+        <p class="tag">Da descoberta à entrega</p>
+        <h2 id="titulo-mapa">De um site simples a um<br> <span>ecossistema com workflows.</span></h2>
+        <p class="abertura">Seu projeto começa com uma conversa. Juntos, definimos o que precisa entrar na primeira entrega e o que pode ficar para depois.</p>
+        <div class="mapa">
+          <div class="barra-mapa">
+            <span>Selecione uma etapa ou uma solução</span>
+            <div class="controles" hidden>
               <button type="button" id="reproduzir"></button>
-              <button type="button" id="reiniciar" aria-label="Reiniciar simulação" title="Reiniciar simulação">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+              <button type="button" id="reiniciar" aria-label="Reiniciar animação" title="Reiniciar animação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+            </div>
+          </div>
+          <div class="desenho">
+            <svg class="conexoes" aria-hidden="true"></svg>
+            <div class="etapas">
+              <button type="button" class="etapa" data-no="inception" data-detalhe="O que precisa mudar? Alinhamos com sua equipe quem vai usar a solução e qual resultado indicará que ela funcionou."  aria-pressed="false">
+                <span class="simbolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-5 0h.1"/></svg></span><span class="numero">01</span>
+                <strong>Inception</strong>
+                <span>O que você quer alcançar?</span>
+              </button>
+              <button type="button" class="etapa" data-no="discovery" data-detalhe="Ouvimos quem usa o serviço e quem faz o trabalho. Reunimos exemplos reais para identificar o que mais atrapalha hoje."  aria-pressed="false">
+                <span class="simbolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10a3 3 0 0 1 3-3"/></svg></span><span class="numero">02</span>
+                <strong>Discovery</strong>
+                <span>O que as pessoas precisam?</span>
+              </button>
+              <button type="button" class="etapa" data-no="mapping" data-detalhe="Desenhamos o caminho atual (AS IS) e o proposto (TO BE), com as etapas, decisões e responsabilidades que fazem sentido para o projeto."  aria-pressed="false">
+                <span class="simbolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h8v6H2zM14 15h8v6h-8zM6 9v7q0 2 2 2h6M10 6h7q2 0 2 2v3m-3-3 3 3 3-3"/></svg></span><span class="numero">03</span>
+                <strong>Process Mapping</strong>
+                <span>Como é hoje e o que muda?</span>
+              </button>
+              <button type="button" class="etapa" data-no="design" data-detalhe="Validamos uma primeira versão com você. Se ela não resolver o problema, voltamos à descoberta antes de investir na construção."  aria-pressed="false">
+                <span class="simbolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg></span><span class="numero">04</span>
+                <strong>Solution Design</strong>
+                <span>O que vale construir?</span>
               </button>
             </div>
+            <div class="entregas">
+              <button type="button" class="entrega" data-no="site" data-detalhe="Uma página rápida para apresentar sua empresa, explicar a oferta e levar o visitante direto à conversa." data-assunto="Criar um site" aria-pressed="false">
+                <img src="site-visual.svg" width="260" height="128" alt="">
+                <strong>Site simples</strong>
+                <span>Apresente seu negócio e transforme visitas em conversas.</span>
+              </button>
+              <button type="button" class="entrega" data-no="app" data-detalhe="Uma aplicação com as telas, regras de negócio e permissões que a equipe precisa para trabalhar." data-assunto="Desenvolver uma aplicação" aria-pressed="false">
+                <img src="app-visual.svg" width="260" height="128" alt="">
+                <strong>Aplicação sob medida</strong>
+                <span>Dê à sua equipe uma ferramenta feita para a sua rotina.</span>
+              </button>
+              <button type="button" class="entrega" data-no="eco" data-detalhe="Conectamos aplicações, dados e equipes em workflows. A IA pode preparar decisões e as exceções chegam à pessoa responsável." data-assunto="Integrar sistemas e workflows" aria-pressed="false">
+                <img src="eco-visual.svg" width="260" height="128" alt="">
+                <strong>Ecossistema integrado</strong>
+                <span>Conecte sistemas, equipes e IA em fluxos de trabalho.</span>
+              </button>
+            </div>
+            <button type="button" class="lancamento" data-no="live" data-detalhe="Publicamos a solução, acompanhamos o uso e comparamos o resultado com o objetivo inicial para decidir o próximo passo." aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h12M3 21h18M12 13V2M7 7l5-5 5 5"/></svg> <strong>Go-live</strong> Publicação e resultados</button>
           </div>
-          <div class="trilhas"></div>
-          <div class="variacao">
-            <label><input type="checkbox" id="excecao"><span></span></label>
-            <p id="resultado" role="status"></p>
+          <div class="leitura">
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="foco">Qual é o seu objetivo?</h3>
+              <p id="explicacao">Escolha uma etapa para ver como trabalhamos ou uma solução para conversar sobre seu projeto.</p>
+            </div>
+            <a href="#contato" class="cta" id="projeto">Falar do meu projeto <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <noscript><p>Um pedido pago pode ficar parado à espera de confirmação manual. Com o estoque e as vendas integrados, o pagamento dispara a conferência de disponibilidade e a separação. Se faltar um item, a equipe recebe uma pendência.</p></noscript>
       </section>
     </div>
     <section id="metodo" class="wrap dupla">
-      <div><p class="tag">Método</p><h2>Comece por um processo. Meça a diferença.</h2></div>
+      <div><p class="tag">Método</p><h2>Como mapeamos um processo com sua equipe</h2></div>
       <ol>
         <li><h3>Mapeamos o processo atual</h3><p>Acompanhamos um caso real do início ao fim com sua equipe. Juntos, desenhamos o fluxo e registramos os responsáveis, as ferramentas e as decisões de cada etapa.</p></li>
         <li><h3>Identificamos os gargalos</h3><p>Localizamos as esperas e o retrabalho. Com sua equipe, escolhemos o que resolver primeiro e medimos o impacto atual.</p></li>
@@ -130,10 +161,10 @@
       <section id="contato" class="wrap dupla">
         <div>
           <p class="tag">Contato</p>
-          <h2>Qual processo você quer <span>melhorar primeiro?</span></h2>
+          <h2>O que você quer <span>criar ou melhorar?</span></h2>
         </div>
         <div>
-          <p>Conte onde o trabalho costuma parar e quem precisa intervir. Vamos identificar juntos um primeiro passo que sua equipe possa testar.</p>
+          <p>Pode ser uma ideia para um site, uma aplicação ou um processo que precisa mudar. Conte o que você tem em mente e vamos definir juntos o primeiro passo.</p>
           <div class="canais">
             <button type="button" class="cta" id="abrir-contato" aria-haspopup="dialog" hidden>Entre em contato <span aria-hidden="true">↗</span></button>
             <a class="whatsapp" href="https://wa.me/5562993915410" target="_blank" rel="noopener noreferrer">
@@ -156,14 +187,16 @@
       <label>Como podemos ajudar?
         <select name="assunto">
           <option>Melhorar um processo</option>
+          <option>Criar um site</option>
+          <option>Desenvolver uma aplicação</option>
+          <option>Integrar sistemas e workflows</option>
           <option>Automatizar tarefas com IA</option>
-          <option>Desenvolver ou integrar sistemas</option>
           <option>Consultoria técnica</option>
           <option>Outro assunto</option>
         </select>
       </label>
       <label>Conte um pouco do desafio
-        <textarea name="desafio" rows="3" required maxlength="500" placeholder="Ex. Nossa equipe precisa conferir cada pedido em três sistemas."></textarea>
+        <textarea name="desafio" rows="3" required maxlength="500" placeholder="O que você gostaria de criar ou melhorar?"></textarea>
       </label>
       <button class="cta" type="submit">Continuar no WhatsApp <span aria-hidden="true">↗</span></button>
       <p id="aviso-contato" role="status"></p>

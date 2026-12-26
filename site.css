@@ -97,12 +97,6 @@ li:not(:first-child){border-top:1px solid var(--linha);padding-top:32px}
 li:last-child{padding-bottom:0}
 li:before{content:counter(passo,decimal-leading-zero);position:absolute;left:0;font:750 17px/1.8 Manrope,sans-serif;color:var(--azul)}
 .lab{background:linear-gradient(120deg,#e6edff,#efebff)}
-.cenarios{position:relative;border:0;padding:0;margin:30px 0 0;min-width:0}
-.cenarios legend,.cenarios input{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
-.cenarios label{display:inline-block;cursor:pointer;padding:13px 18px;border-radius:12px;font-weight:650;font-size:15px}
-.cenarios label:hover{background:#ffffffa6}
-.cenarios input:checked+label{background:var(--azul);color:white;box-shadow:0 6px 16px -6px #4239cc70}
-.cenarios input:focus-visible+label{outline:3px solid #175bfa;outline-offset:3px}
 details{border-top:1px solid var(--linha)}
 summary{cursor:pointer;padding:19px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;letter-spacing:-.025em}
 summary::-webkit-details-marker{display:none}
@@ -148,7 +142,6 @@ footer .logo{margin-right:auto}
   .grade{margin-top:36px}
   .grade article{padding:24px}
   article svg{position:static;width:50px;margin-bottom:20px}
-  .cenarios label{font-size:clamp(12px,3.5vw,15px);padding:14px clamp(5px,2vw,16px)}
   #contato p{font-size:16px}
   #contato{gap:22px}
   li{padding-left:40px}
@@ -165,7 +158,6 @@ footer .logo{margin-right:auto}
 }
 @media(forced-colors:active){
   h1 span{-webkit-text-fill-color:currentColor}
-  .cenarios input:checked+label{text-decoration:underline}
 }
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
