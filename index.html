@@ -4,21 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7ff">
-  <title>Tryon Labs — Sites, aplicações e automação de processos</title>
-  <meta name="description" content="De um site simples a um ecossistema com workflows e IA. A Tryon Labs mapeia processos, desenvolve aplicações e orienta equipes técnicas.">
+  <title>TryonFlow — Sites, aplicações e automação de processos</title>
+  <meta name="description" content="De um site simples a um ecossistema com workflows e IA. A TryonFlow mapeia processos, desenvolve aplicações e orienta equipes técnicas.">
   <link rel="canonical" href="https://tryon-labs.github.io/">
   <link rel="icon" href="marca.svg?v=3" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="fontes/manrope.woff2" crossorigin>
   <link rel="stylesheet" href="site.css?v=7">
-  <link rel="stylesheet" href="interacoes.css?v=2">
+  <link rel="stylesheet" href="interacoes.css?v=3">
+  <link rel="stylesheet" href="discovery.css?v=1">
+  <script src="discovery.js?v=1" defer></script>
   <script src="forma.js?v=3" defer></script>
   <script src="fluxos.js?v=2" defer></script>
-  <script src="contato.js?v=1" defer></script>
+  <script src="contato.js?v=2" defer></script>
 </head>
 <body id="inicio">
   <div class="capa">
     <header class="wrap">
-      <a class="logo" href="#inicio"><img src="marca.svg?v=3" alt="" width="40" height="36">Tryon Labs</a>
+      <a class="logo" href="#inicio"><img src="marca.svg?v=3" alt="" width="40" height="36">TryonFlow</a>
       <nav aria-label="Principal">
         <a href="#solucoes">Soluções</a>
         <a href="#laboratorio">Nosso fluxo</a>
@@ -141,7 +143,7 @@
       </ol>
     </section>
     <section id="quem-somos" class="wrap dupla">
-      <div><p class="tag">Quem somos</p><h2>A Tryon Labs trabalha lado a lado com o seu time.</h2></div>
+      <div><p class="tag">Quem somos</p><h2>A TryonFlow trabalha lado a lado com o seu time.</h2></div>
       <div>
         <p>Somos uma consultoria de processos e tecnologia. Reunimos quem conhece a operação e quem constrói os sistemas para decidir o que simplificar, o que automatizar e onde manter a decisão humana.</p>
         <p>Podemos conduzir o diagnóstico, desenvolver a solução ou orientar seus engenheiros durante a implementação. Também estudamos produtos por assinatura para resolver problemas comuns a diferentes empresas.</p>
@@ -176,10 +178,44 @@
       </section>
     </div>
   </main>
+  <button type="button" id="assistente" class="abrir-discovery" aria-label="Abrir Tryon Discovery" aria-haspopup="dialog" aria-controls="discovery" hidden>
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M23 13a10 10 0 0 1-10 11 12 12 0 0 1-5-1l-5 2 1.7-5.6A10.5 10.5 0 0 1 15 4"/><path class="brilho" d="m21 1 1.7 4.3L27 7l-4.3 1.7L21 13l-1.7-4.3L15 7l4.3-1.7Z"/><path d="M9 13h6m-6 4h4"/></svg>
+    <span>Tryon Discovery</span>
+  </button>
+  <dialog id="discovery" aria-labelledby="discovery-nome">
+    <div class="painel-discovery">
+      <div class="discovery-topo">
+        <img src="marca.svg?v=3" alt="" width="30" height="28">
+        <strong id="discovery-nome">Tryon Discovery</strong>
+        <button type="button" id="discovery-fechar" aria-label="Fechar assistente">×</button>
+      </div>
+      <div class="progresso" aria-hidden="true"><div></div></div>
+      <div class="discovery-conteudo">
+        <p id="discovery-etapa"></p>
+        <h2 id="discovery-pergunta" tabindex="-1" aria-describedby="discovery-etapa"></h2>
+        <p id="discovery-dica"></p>
+        <div id="discovery-opcoes"></div>
+        <div id="discovery-resultado" hidden>
+          <p id="discovery-prazo"></p>
+          <button type="button" class="cta" id="discovery-revisar">Ver mensagem para WhatsApp <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="discovery-previa" hidden>
+          <label for="discovery-mensagem">Sua mensagem</label>
+          <textarea id="discovery-mensagem" rows="7" maxlength="1200"></textarea>
+          <a id="discovery-enviar" class="cta" target="_blank" rel="noopener noreferrer">Continuar no WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="discovery-rodape">
+        <button type="button" id="discovery-voltar" hidden>← Voltar</button>
+        <button type="button" id="discovery-recomecar" hidden>Recomeçar</button>
+        <a id="discovery-direto" target="_blank" rel="noopener noreferrer">Falar direto no WhatsApp ↗</a>
+      </div>
+    </div>
+  </dialog>
   <dialog id="dialog-contato" aria-labelledby="titulo-contato" aria-describedby="aviso">
     <form id="form-contato" method="dialog">
       <button type="button" id="fechar-contato" aria-label="Fechar formulário">×</button>
-      <p class="tag">Tryon Labs</p>
+      <p class="tag">TryonFlow</p>
       <h2 id="titulo-contato">Entre em contato</h2>
       <p id="aviso">Vamos preparar uma mensagem para você revisar e enviar no WhatsApp.</p>
       <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80" pattern=".*\S.*" autofocus></label>
@@ -188,9 +224,9 @@
         <select name="assunto">
           <option>Melhorar um processo</option>
           <option>Criar um site</option>
-          <option>Desenvolver uma aplicação</option>
-          <option>Integrar sistemas e workflows</option>
-          <option>Automatizar tarefas com IA</option>
+          <option value="Desenvolver uma aplicação">Criar uma aplicação</option>
+          <option value="Integrar sistemas e workflows">Integrar sistemas</option>
+          <option value="Automatizar tarefas com IA">Automatizar com IA</option>
           <option>Consultoria técnica</option>
           <option>Outro assunto</option>
         </select>
@@ -203,8 +239,9 @@
     </form>
   </dialog>
   <footer><div class="wrap">
-    <a class="logo" href="#inicio"><img src="marca.svg?v=3" alt="" width="40" height="36">Tryon Labs</a>
+    <a class="logo" href="#inicio"><img src="marca.svg?v=3" alt="" width="40" height="36">TryonFlow</a>
     <a href="#quem-somos">Quem somos</a>
+    <button type="button" class="abrir-discovery" aria-haspopup="dialog" hidden>Tryon Discovery</button>
     <a href="#duvidas">Dúvidas</a>
     <a href="#contato">Contato</a>
     <a href="https://github.com/Tryon-Labs">GitHub ↗</a>

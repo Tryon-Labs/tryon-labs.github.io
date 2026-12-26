@@ -26,6 +26,10 @@ dialog::backdrop{background:#0b164ab3;backdrop-filter:blur(5px)}
   display:block;width:100%;margin-top:7px;border-radius:10px;border:1px solid #c5cce5;
   font-size:16px;font-weight:400;background:var(--papel);padding:11px 12px;line-height:1.4;
 }
+@media(max-width:370px){
+  #form-contato{padding:22px 16px 16px}
+  #form-contato select{padding-inline:8px}
+}
 #form-contato textarea{resize:vertical;min-height:88px}
 #form-contato textarea::placeholder{color:#596586}
 #form-contato .cta{margin-top:20px;width:100%;justify-content:center}

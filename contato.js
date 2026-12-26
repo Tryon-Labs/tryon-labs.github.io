@@ -27,7 +27,7 @@
       return;
     }
     const texto = [
-      'Olá, Tryon Labs! Meu nome é ' + nome + '.',
+      'Olá, TryonFlow! Meu nome é ' + nome + '.',
       empresa && 'Empresa: ' + empresa,
       'Assunto: ' + dados.get('assunto'),
       '\n' + desafio
