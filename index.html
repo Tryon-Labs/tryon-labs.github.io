@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7ff">
   <title>TryonFlow — Sites, aplicações e automação de processos</title>
@@ -13,20 +14,21 @@
   <meta property="og:url" content="https://tryonflow.com/">
   <meta property="og:title" content="TryonFlow — Sites, aplicações e automação de processos">
   <meta property="og:description" content="A TryonFlow mapeia processos, desenvolve aplicações e conecta as ferramentas que sua equipe já usa.">
-  <link rel="icon" href="marca.svg?v=3" type="image/svg+xml">
-  <link rel="preload" as="font" type="font/woff2" href="fontes/manrope.woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=8">
-  <link rel="stylesheet" href="interacoes.css?v=3">
-  <link rel="stylesheet" href="discovery.css?v=1">
-  <script src="discovery.js?v=1" defer></script>
-  <script src="forma.js?v=3" defer></script>
-  <script src="fluxos.js?v=2" defer></script>
-  <script src="contato.js?v=2" defer></script>
+  <link rel="icon" href="assets/img/marca.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fontes/manrope.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/interacoes.css">
+  <link rel="stylesheet" href="assets/css/discovery.css">
+  <script src="assets/js/whatsapp.js" defer></script>
+  <script src="assets/js/discovery.js" defer></script>
+  <script src="assets/js/forma.js" defer></script>
+  <script src="assets/js/fluxos.js" defer></script>
+  <script src="assets/js/contato.js" defer></script>
 </head>
 <body id="inicio">
   <div class="capa">
     <header class="wrap">
-      <a class="logo" href="#inicio"><img src="marca.svg?v=3" alt="" width="40" height="36">TryonFlow</a>
+      <a class="logo" href="#inicio"><img src="assets/img/marca.svg" alt="" width="40" height="36">TryonFlow</a>
       <nav aria-label="Principal">
         <a href="#solucoes">Soluções</a>
         <a href="#laboratorio">Nosso fluxo</a>
@@ -112,17 +114,17 @@
             </div>
             <div class="entregas">
               <button type="button" class="entrega" data-no="site" data-detalhe="Uma página rápida para apresentar sua empresa, explicar a oferta e levar o visitante direto à conversa." data-assunto="Criar um site" aria-pressed="false">
-                <img src="site-visual.svg" width="260" height="128" alt="">
+                <img src="assets/img/site-visual.svg" width="260" height="128" alt="">
                 <strong>Site simples</strong>
                 <span>Apresente seu negócio e transforme visitas em conversas.</span>
               </button>
               <button type="button" class="entrega" data-no="app" data-detalhe="Uma aplicação com as telas, regras de negócio e permissões que a equipe precisa para trabalhar." data-assunto="Desenvolver uma aplicação" aria-pressed="false">
-                <img src="app-visual.svg" width="260" height="128" alt="">
+                <img src="assets/img/app-visual.svg" width="260" height="128" alt="">
                 <strong>Aplicação sob medida</strong>
                 <span>Dê à sua equipe uma ferramenta feita para a sua rotina.</span>
               </button>
               <button type="button" class="entrega" data-no="eco" data-detalhe="Conectamos aplicações, dados e equipes em workflows. A IA pode preparar decisões e as exceções chegam à pessoa responsável." data-assunto="Integrar sistemas e workflows" aria-pressed="false">
-                <img src="eco-visual.svg" width="260" height="128" alt="">
+                <img src="assets/img/eco-visual.svg" width="260" height="128" alt="">
                 <strong>Ecossistema integrado</strong>
                 <span>Conecte sistemas, equipes e IA em fluxos de trabalho.</span>
               </button>
@@ -191,7 +193,7 @@
   <dialog id="discovery" aria-labelledby="discovery-nome">
     <div class="painel-discovery">
       <div class="discovery-topo">
-        <img src="marca.svg?v=3" alt="" width="30" height="28">
+        <img src="assets/img/marca.svg" alt="" width="30" height="28">
         <strong id="discovery-nome">Tryon Discovery</strong>
         <button type="button" id="discovery-fechar" aria-label="Fechar assistente">×</button>
       </div>
@@ -207,8 +209,8 @@
         </div>
         <div id="discovery-previa" hidden>
           <label for="discovery-mensagem">Sua mensagem</label>
-          <textarea id="discovery-mensagem" rows="7" maxlength="1200"></textarea>
-          <a id="discovery-enviar" class="cta" target="_blank" rel="noopener noreferrer">Continuar no WhatsApp <span aria-hidden="true">↗</span></a>
+          <textarea id="discovery-mensagem" autocomplete="off" rows="7" maxlength="1200"></textarea>
+          <button id="discovery-enviar" class="cta" type="button">Continuar no WhatsApp <span aria-hidden="true">↗</span></button>
         </div>
       </div>
       <div class="discovery-rodape">
@@ -223,7 +225,7 @@
       <button type="button" id="fechar-contato" aria-label="Fechar formulário">×</button>
       <p class="tag">TryonFlow</p>
       <h2 id="titulo-contato">Entre em contato</h2>
-      <p id="aviso">Vamos preparar uma mensagem para você revisar e enviar no WhatsApp.</p>
+      <p id="aviso">Ao continuar, seu texto será compartilhado com o WhatsApp para revisão. Evite informações confidenciais.</p>
       <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80" pattern=".*\S.*" autofocus></label>
       <label>Empresa <span>(opcional)</span><input name="empresa" autocomplete="organization" maxlength="100"></label>
       <label>Como podemos ajudar?
@@ -238,14 +240,14 @@
         </select>
       </label>
       <label>Conte um pouco do desafio
-        <textarea name="desafio" rows="3" required maxlength="500" placeholder="O que você gostaria de criar ou melhorar?"></textarea>
+        <textarea name="desafio" autocomplete="off" rows="3" required maxlength="500" placeholder="O que você gostaria de criar ou melhorar?"></textarea>
       </label>
       <button class="cta" type="submit">Continuar no WhatsApp <span aria-hidden="true">↗</span></button>
       <p id="aviso-contato" role="status"></p>
     </form>
   </dialog>
   <footer><div class="wrap">
-    <a class="logo" href="#inicio"><img src="marca.svg?v=3" alt="" width="40" height="36">TryonFlow</a>
+    <a class="logo" href="#inicio"><img src="assets/img/marca.svg" alt="" width="40" height="36">TryonFlow</a>
     <a href="#quem-somos">Quem somos</a>
     <button type="button" class="abrir-discovery" aria-haspopup="dialog" hidden>Tryon Discovery</button>
     <a href="#duvidas">Dúvidas</a>

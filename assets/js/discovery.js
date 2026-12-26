@@ -155,12 +155,10 @@
   const revisao = 4;
   const resultado = 3;
 
-  function atualizarLink() {
-    const destino = new URL(whatsapp);
-    destino.searchParams.set('text', previa.value.trim());
-    enviar.href = destino.href;
+  function atualizarBotao() {
     enviar.hidden = !previa.value.trim();
   }
+  enviar.addEventListener('click', () => abrirWhatsApp(previa.value));
 
   function opcao(texto, icone, escolher) {
     const botao = document.createElement('button');
@@ -213,7 +211,7 @@
       elemento('prazo').textContent = prazo[1];
     } else {
       pergunta.textContent = 'Vamos conversar?';
-      dica.textContent = 'Edite o resumo se quiser. O envio é feito por você no WhatsApp.';
+      dica.textContent = 'Revise o resumo antes de compartilhá-lo com o WhatsApp. Evite dados confidenciais.';
       if (!previa.value.trim()) {
         previa.value = [
           'Olá, TryonFlow! Fiz o Tryon Discovery e quero conversar sobre meu projeto.',
@@ -223,7 +221,7 @@
           'Primeiro passo sugerido: ' + cenario.titulo
         ].join('\n');
       }
-      atualizarLink();
+      atualizarBotao();
     }
     painel.scrollTop = 0;
     pergunta.focus({preventScroll:true});
@@ -239,17 +237,25 @@
     gatilho.addEventListener('click', abrir);
   }
   elemento('voltar').addEventListener('click', () => mostrar(etapa - 1));
-  elemento('recomecar').addEventListener('click', () => {
+  function limparResumo() {
     caminho = cenario = prazo = undefined;
     previa.value = '';
-    enviar.removeAttribute('href');
+    etapa = 0;
+    enviar.hidden = true;
+    elemento('dica').textContent = '';
+    elemento('prazo').textContent = '';
+  }
+  window.addEventListener('pagehide', limparResumo);
+  elemento('recomecar').addEventListener('click', () => {
+    limparResumo();
     mostrar(0);
   });
   elemento('revisar').addEventListener('click', () => mostrar(revisao));
-  previa.addEventListener('input', atualizarLink);
+  previa.addEventListener('input', atualizarBotao);
   elemento('fechar').addEventListener('click', () => painel.close());
   painel.addEventListener('click', e => { if (e.target === painel) painel.close(); });
   painel.addEventListener('close', () => {
+    limparResumo();
     if (location.hash === '#discovery') history.replaceState(history.state, '', location.pathname + location.search);
   });
   function verificarLink() {

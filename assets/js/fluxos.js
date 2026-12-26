@@ -1,6 +1,5 @@
-// Conexões do fluxo Tryon validado no Archify 3.4.0
-const caminhosTryon = [["inception","discovery"],["discovery","mapping"],["mapping","design"],["design","site"],["design","app"],["design","eco"],["site","live"],["app","live"],["eco","live"],["design","discovery"]];
 (() => {
+  const caminhosTryon = [["inception","discovery"],["discovery","mapping"],["mapping","design"],["design","site"],["design","app"],["design","eco"],["site","live"],["app","live"],["eco","live"],["design","discovery"]];
   const painel = document.querySelector('.mapa');
   const quadro = painel.querySelector('.desenho');
   const svg = quadro.querySelector('.conexoes');
@@ -13,8 +12,8 @@ const caminhosTryon = [["inception","discovery"],["discovery","mapping"],["mappi
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)');
   const ns = 'http://www.w3.org/2000/svg';
   const sequencia = [...nos.keys()];
-  const pausa = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
-  const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>';
+  const pausa = 'M8 5v14M16 5v14';
+  const play = 'M6 4v16l13-8Z';
   let atual = 0, escolha = null, parado = reduzir.matches, fim = false, visivel = false, timer;
 
   // Usa as caixas reais das etapas para que as rotas acompanhem a tipografia e o dispositivo.
@@ -37,7 +36,11 @@ const caminhosTryon = [["inception","discovery"],["discovery","mapping"],["mappi
     ponta.setAttribute('refX','10');
     ponta.setAttribute('refY','5');
     ponta.setAttribute('orient','auto');
-    ponta.innerHTML = '<polygon points="0,0 10,5 0,10" fill="#7888e3" stroke="none"/>';
+    const triangulo = document.createElementNS(ns, 'polygon');
+    triangulo.setAttribute('points', '0,0 10,5 0,10');
+    triangulo.setAttribute('fill', '#7888e3');
+    triangulo.setAttribute('stroke', 'none');
+    ponta.append(triangulo);
     linhas.append(ponta);
     for (const [de,para] of caminhosTryon) {
       const a = caixa(de), b = caixa(para);
@@ -85,7 +88,13 @@ const caminhosTryon = [["inception","discovery"],["discovery","mapping"],["mappi
     clearTimeout(timer);
     const ativo = !parado && !fim;
     const avanca = ativo && visivel && !document.hidden;
-    alternar.innerHTML = ativo ? pausa+'Pausar' : play+(fim ? 'Rever' : 'Reproduzir');
+    const icone = document.createElementNS(ns, 'svg');
+    icone.setAttribute('viewBox', '0 0 24 24');
+    icone.setAttribute('aria-hidden', 'true');
+    const linha = document.createElementNS(ns, 'path');
+    linha.setAttribute('d', ativo ? pausa : play);
+    icone.append(linha);
+    alternar.replaceChildren(icone, ativo ? 'Pausar' : fim ? 'Rever' : 'Reproduzir');
     quadro.classList.toggle('rodando', avanca);
     if (avanca) timer = setTimeout(() => {
       if (atual === sequencia.length-1) { fim = true; tocar(); }

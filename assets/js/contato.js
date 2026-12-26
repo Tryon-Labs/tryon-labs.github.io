@@ -11,6 +11,13 @@
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
+  function limparContato() {
+    form.reset();
+    form.elements.desafio.setCustomValidity('');
+    aviso.textContent = '';
+  }
+  dialog.addEventListener('close', limparContato);
+  window.addEventListener('pagehide', limparContato);
   form.addEventListener('input', () => {
     form.elements.desafio.setCustomValidity('');
     aviso.textContent = '';
@@ -32,15 +39,7 @@
       'Assunto: ' + dados.get('assunto'),
       '\n' + desafio
     ].filter(Boolean).join('\n');
-    const destino = new URL(document.querySelector('#contato .whatsapp').href);
-    destino.searchParams.set('text', texto);
-    // O link só é montado no dispositivo do visitante, ao confirmar o formulário.
-    const link = document.createElement('a');
-    link.href = destino.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = 'Abrir a conversa novamente';
-    aviso.replaceChildren('Para concluir, toque em Enviar no WhatsApp. ', link);
-    link.click();
+    abrirWhatsApp(texto);
+    aviso.textContent = 'Revise a mensagem no WhatsApp. Se a janela não abriu, permita a abertura e tente de novo.';
   });
 })();
