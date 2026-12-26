@@ -1,0 +1,113 @@
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.simulacao svg,.whatsapp svg{flex:none;width:22px;height:22px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.simulacao{margin-top:24px;border:1px solid var(--linha);border-radius:24px;background:white;box-shadow:var(--sombra);overflow:hidden}
+.painel,.variacao,.controles,.controles button,.variacao label,.canais,.whatsapp{display:flex;align-items:center}
+.painel,.variacao{padding:24px clamp(20px,3vw,42px);justify-content:space-between;gap:18px}
+.painel h3{margin:6px 0 0}
+.controles{gap:10px}
+.controles button{justify-content:center;gap:7px;min-width:42px;height:42px;color:var(--azul);background:var(--papel);border:1px solid var(--linha);border-radius:12px;font-size:14px;font-weight:650}
+.controles button:hover{background:var(--suave)}
+.controles svg{width:18px}
+#reproduzir{padding:0 14px;min-width:116px}
+.pista{
+  --cor:#a95818;
+  --claro:#fff1dd;
+  --diametro:48px;
+  display:grid;grid-template-columns:16% 1fr;align-items:center;
+  padding:28px clamp(18px,3vw,42px);
+  border-top:1px solid var(--linha);
+}
+.pista.depois{--cor:var(--azul);--claro:var(--suave);background:#f9faff}
+.legenda{display:grid;gap:6px}
+.legenda b{font:770 21px Manrope,sans-serif;letter-spacing:-.04em;color:var(--cor)}
+.legenda span{color:var(--texto);font-size:13px}
+.pista ol{display:grid;grid-template-columns:repeat(4,1fr)}
+.pista li{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  font-size:15px;font-weight:590;text-align:center;line-height:1.4;
+  color:var(--texto);padding:0 6px;border:0;
+}
+.pista li span+span{max-width:16ch}
+.no{
+  border:1px solid var(--linha);background:white;display:grid;place-items:center;
+  width:var(--diametro);height:var(--diametro);border-radius:15px;position:relative;color:#677498;
+}
+.pista .ativo,.pista .feito{color:var(--tinta)}
+.ativo .no,.feito .no{background:var(--claro);color:var(--cor);border-color:transparent}
+.ativo .no{background:var(--cor);color:white;box-shadow:0 0 0 5px var(--claro)}
+.feito .no:after{
+  content:"✓";position:absolute;right:-6px;top:-6px;line-height:16px;
+  width:16px;font-size:11px;border:2px solid white;border-radius:50%;background:var(--cor);color:white;
+}
+.pista li:before,.pista li:after{
+  --inicio:calc(50% + var(--diametro)/2 + 9px);
+  --largo:calc(100% - var(--diametro) - 18px);
+  content:"";position:absolute;left:var(--inicio);width:var(--largo);
+  top:calc(var(--diametro)/2 - 1px);height:2px;background:#dfe3f2;
+}
+.pista li:last-child:before,.pista li:after{display:none}
+.pista .feito:before,.pista .ativo:after{background:var(--cor)}
+.pista .ativo:before{--progresso:calc(var(--fracao)*100%);background:linear-gradient(to right,var(--cor) var(--progresso),#dfe3f2 var(--progresso))}
+.pista .ativo:not(:last-child):after{
+  display:block;height:9px;width:9px;border-radius:50%;
+  top:calc(var(--diametro)/2 - 4.5px);
+  left:calc(var(--inicio) + var(--largo) * var(--fracao) - 4.5px);
+}
+.variacao{border-top:1px solid var(--linha);gap:30px}
+.variacao label{gap:10px;font-size:14px;font-weight:620;cursor:pointer;flex:none}
+.variacao input{width:19px;height:19px;accent-color:var(--azul);margin:0;flex:none}
+#resultado{max-width:61ch;font-size:14px;line-height:1.55}
+.canais{gap:22px 28px;margin-top:26px;flex-wrap:wrap}
+.whatsapp{gap:10px;font-size:14px}
+.whatsapp b{display:block;margin-top:3px;font-size:16px}
+.whatsapp svg{width:26px;height:26px}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;border:0;border-radius:24px;width:min(510px,93%);max-height:92dvh;color:var(--tinta);overscroll-behavior:contain}
+dialog::backdrop{background:#0b164ab3;backdrop-filter:blur(5px)}
+#form-contato{position:relative;padding:clamp(22px,4vw,38px)}
+#fechar-contato{position:absolute;top:14px;right:14px;background:var(--papel);border-radius:50%;width:40px;height:40px;font:26px/1 Arial}
+#fechar-contato:hover{background:var(--suave)}
+#titulo-contato{font-size:clamp(28px,4vw,36px);margin:16px 0 10px}
+#aviso,#aviso-contato{font-size:14px;line-height:1.5}
+#form-contato label{display:block;margin-top:16px;font-size:14px;font-weight:630}
+#form-contato label span{font-weight:400;color:var(--texto)}
+#form-contato :is(input,textarea,select){
+  display:block;width:100%;margin-top:7px;border-radius:10px;border:1px solid #c5cce5;
+  font-size:16px;font-weight:400;background:var(--papel);padding:11px 12px;line-height:1.4;
+}
+#form-contato textarea{resize:vertical;min-height:88px}
+#form-contato textarea::placeholder{color:#596586}
+#form-contato .cta{margin-top:20px;width:100%;justify-content:center}
+#aviso-contato:not(:empty){margin-top:14px}
+#aviso-contato a{color:var(--azul);text-decoration:underline}
+@media(max-width:940px){
+  .variacao{flex-direction:column;align-items:start;gap:14px}
+  .variacao label{min-height:32px}
+  .pista li{font-size:14px}
+}
+@media(max-width:740px){
+  .painel{flex-wrap:wrap;padding:20px;gap:14px}
+  .painel h3{font-size:21px}
+  .trilhas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pista{--diametro:38px;display:block;padding:16px 4px 20px}
+  .pista.depois{border-left:1px solid var(--linha)}
+  .legenda{text-align:center;margin-bottom:20px;gap:2px}
+  .legenda b{font-size:18px}
+  .pista ol{grid-template-columns:1fr;grid-template-rows:repeat(3,128px) auto}
+  .pista li{gap:7px;font-size:clamp(12px,3.45vw,14px);line-height:1.25;padding:0 3px}
+  .no{border-radius:12px}
+  .no svg{width:19px}
+  .pista li:before,.pista li:after{left:calc(50% - 1px);width:2px;top:98px;height:22px}
+  .pista .ativo:before{background:linear-gradient(to bottom,var(--cor) var(--progresso),#dfe3f2 var(--progresso))}
+  .pista .ativo:not(:last-child):after{left:calc(50% - 4.5px);top:calc(93.5px + 22px * var(--fracao))}
+  .variacao{padding:18px}
+  .variacao label{font-size:13px}
+  #resultado{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .rodando .ativo .no{animation:pulso 1.35s ease-in-out infinite}
+  @keyframes pulso{50%{box-shadow:0 0 0 9px var(--claro)}}
+  .no{transition:background-color .2s,color .2s}
+}

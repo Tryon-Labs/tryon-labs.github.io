@@ -9,8 +9,11 @@
   <link rel="canonical" href="https://tryon-labs.github.io/">
   <link rel="icon" href="marca.svg?v=3" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="fontes/manrope.woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=4">
+  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="interacoes.css?v=1">
   <script src="forma.js?v=3" defer></script>
+  <script src="fluxos.js?v=1" defer></script>
+  <script src="contato.js?v=1" defer></script>
 </head>
 <body id="inicio">
   <div class="capa">
@@ -63,60 +66,35 @@
       <section id="laboratorio" class="wrap">
         <p class="tag">Na prática</p>
         <h2>Veja o que muda na rotina</h2>
-        <fieldset class="cenarios">
+        <fieldset class="cenarios" hidden>
           <legend>Escolha um exemplo de processo</legend>
-          <input type="radio" name="cenario" id="pedidos" checked aria-controls="fluxo-pedidos">
+          <input type="radio" name="cenario" id="pedidos" checked aria-controls="simulacao">
           <label for="pedidos">Pedidos</label>
-          <input type="radio" name="cenario" id="atendimento" aria-controls="fluxo-atendimento">
+          <input type="radio" name="cenario" id="atendimento" aria-controls="simulacao">
           <label for="atendimento">Atendimento</label>
-          <input type="radio" name="cenario" id="engenharia" aria-controls="fluxo-engenharia">
+          <input type="radio" name="cenario" id="engenharia" aria-controls="simulacao">
           <label for="engenharia">Engenharia</label>
-          <div class="fluxo dupla" id="fluxo-pedidos">
-            <div>
-              <h3>Do pedido à expedição</h3>
-              <p>O cliente já pagou, mas o pedido continua parado. Vendas espera uma confirmação por mensagem e o estoque ainda precisa copiar os dados para outra planilha.</p>
-              <p><strong>O que medir</strong>Tempo entre o pagamento e a liberação do pedido.</p>
-            </div>
-            <div class="exemplo">
-              <small>Fluxo proposto</small>
-              <ol>
-                <li>A confirmação do pagamento atualiza o pedido no sistema de vendas.</li>
-                <li>O sistema confere o estoque e envia os itens disponíveis para separação.</li>
-                <li>Se faltar um item, o responsável recebe o pedido com a pendência destacada.</li>
-              </ol>
-            </div>
-          </div>
-          <div class="fluxo dupla" id="fluxo-atendimento">
-            <div>
-              <h3>Da mensagem à resposta</h3>
-              <p>O cliente pede uma troca. A mensagem passa por três filas e, a cada transferência, alguém precisa reler a conversa e procurar a política da empresa.</p>
-              <p><strong>O que medir</strong>Tempo até a primeira resposta útil e quantidade de transferências por chamado.</p>
-            </div>
-            <div class="exemplo">
-              <small>Fluxo proposto</small>
-              <ol>
-                <li>A IA identifica o pedido de troca e resume a conversa.</li>
-                <li>O chamado chega à equipe responsável com a regra aplicável e um rascunho de resposta.</li>
-                <li>O atendente confere a fonte, avalia exceções e decide o que enviar.</li>
-              </ol>
-            </div>
-          </div>
-          <div class="fluxo dupla" id="fluxo-engenharia">
-            <div>
-              <h3>Da falha recorrente ao teste automático</h3>
-              <p>Uma mudança na API quebra a integração de pedidos pela segunda vez. O time descobre o problema quando a operação reclama.</p>
-              <p><strong>O que medir</strong>Falhas de integração que chegam à produção e tempo gasto em correções.</p>
-            </div>
-            <div class="exemplo">
-              <small>Fluxo proposto</small>
-              <ol>
-                <li>Nossa consultoria reproduz a falha com o time e identifica quais dados mudaram.</li>
-                <li>Juntos, criamos um teste que verifica se a API continua compatível antes de cada publicação.</li>
-                <li>Se o teste falhar, o sistema bloqueia a publicação e mostra ao time qual dado mudou.</li>
-              </ol>
-            </div>
-          </div>
         </fieldset>
+        <div class="simulacao" id="simulacao" hidden>
+          <div class="painel">
+            <div>
+              <small>Simulação de processo</small>
+              <h3 id="processo"></h3>
+            </div>
+            <div class="controles">
+              <button type="button" id="reproduzir"></button>
+              <button type="button" id="reiniciar" aria-label="Reiniciar simulação" title="Reiniciar simulação">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="trilhas"></div>
+          <div class="variacao">
+            <label><input type="checkbox" id="excecao"><span></span></label>
+            <p id="resultado" role="status"></p>
+          </div>
+        </div>
+        <noscript><p>Um pedido pago pode ficar parado à espera de confirmação manual. Com o estoque e as vendas integrados, o pagamento dispara a conferência de disponibilidade e a separação. Se faltar um item, a equipe recebe uma pendência.</p></noscript>
       </section>
     </div>
     <section id="metodo" class="wrap dupla">
@@ -152,11 +130,41 @@
         </div>
         <div>
           <p>Conte onde o trabalho costuma parar e quem precisa intervir. Vamos identificar juntos um primeiro passo que sua equipe possa testar.</p>
-          <a class="cta" href="https://www.linkedin.com/in/venicyus-paz-752aa9110/">Conversar pelo LinkedIn <span aria-hidden="true">↗</span></a>
+          <div class="canais">
+            <button type="button" class="cta" id="abrir-contato" aria-haspopup="dialog" hidden>Entre em contato <span aria-hidden="true">↗</span></button>
+            <a class="whatsapp" href="https://wa.me/5562991873102" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 17.2A9.9 9.9 0 1 1 7 20.5L2 22l1.6-4.8Z"/><path d="M8 7c-2 2 .1 5.2 2 7s5 3.6 6.9 1.6l.5-1.6-3.2-1.5-1.1 1.3a8.8 8.8 0 0 1-3.2-3.1l1.2-1.1L9.6 6.5 8 7Z"/></svg>
+              <span>WhatsApp <b>(62) 99187-3102</b></span>
+            </a>
+          </div>
         </div>
       </section>
     </div>
   </main>
+  <dialog id="dialog-contato" aria-labelledby="titulo-contato" aria-describedby="aviso">
+    <form id="form-contato" method="dialog">
+      <button type="button" id="fechar-contato" aria-label="Fechar formulário">×</button>
+      <p class="tag">Tryon Labs</p>
+      <h2 id="titulo-contato">Entre em contato</h2>
+      <p id="aviso">Vamos preparar uma mensagem para você revisar e enviar no WhatsApp.</p>
+      <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80" pattern=".*\S.*" autofocus></label>
+      <label>Empresa <span>(opcional)</span><input name="empresa" autocomplete="organization" maxlength="100"></label>
+      <label>Como podemos ajudar?
+        <select name="assunto">
+          <option>Melhorar um processo</option>
+          <option>Automatizar tarefas com IA</option>
+          <option>Desenvolver ou integrar sistemas</option>
+          <option>Consultoria técnica</option>
+          <option>Outro assunto</option>
+        </select>
+      </label>
+      <label>Conte um pouco do desafio
+        <textarea name="desafio" rows="3" required maxlength="500" placeholder="Ex. Nossa equipe precisa conferir cada pedido em três sistemas."></textarea>
+      </label>
+      <button class="cta" type="submit">Continuar no WhatsApp <span aria-hidden="true">↗</span></button>
+      <p id="aviso-contato" role="status"></p>
+    </form>
+  </dialog>
   <footer><div class="wrap">
     <a class="logo" href="#inicio"><img src="marca.svg?v=3" alt="" width="40" height="36">Tryon Labs</a>
     <a href="#quem-somos">Quem somos</a>
