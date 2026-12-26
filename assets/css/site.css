@@ -57,6 +57,22 @@ h1{font-size:min(6.55vw,96px);line-height:1.035;font-weight:790;letter-spacing:-
 h1 span{color:var(--azul);background:linear-gradient(105deg,#3456de,#6446df);background-clip:text;-webkit-text-fill-color:transparent}
 p{color:var(--texto);line-height:1.65;font-size:16px;text-wrap:pretty}
 .intro{font-size:clamp(17px,1.32vw,20px);max-width:min(26em,95%);line-height:1.55}
+.hero .intro{max-width:min(29em,98%)}
+.digitacao{display:flex;align-items:flex-start;gap:6px;color:var(--azul);font-weight:680;margin-top:3px;text-wrap:wrap}
+.frases{display:grid;flex:1;padding-right:4px}
+.frases>span{grid-area:1/1;opacity:0;pointer-events:none;user-select:none}
+.frases>span:first-child,.frases.ativa>.atual{opacity:1}
+.frases.ativa>span:first-child{opacity:0}
+.frases .atual{font-weight:inherit;user-select:text;pointer-events:auto}
+.restante{visibility:hidden;user-select:none}
+.cursor{position:relative}
+.cursor:after{content:"";position:absolute;left:1px;top:.07em;height:1.02em;border-left:2px solid}
+.lendo .cursor:after{animation:piscar 1s steps(1) infinite}
+.parada .cursor:after{display:none}
+@keyframes piscar{50%{opacity:0}}
+#alternar-texto{width:44px;height:44px;display:grid;place-items:center;margin:-7px -6px -7px 0;border-radius:50%}
+#alternar-texto svg{width:28px;height:28px;border:1px solid #cbd1fa;border-radius:50%;padding:6px;fill:currentColor;background:#ffffff9c}
+#alternar-texto:hover svg{color:white;background:var(--azul)}
 .cta{padding:17px 25px;background:linear-gradient(115deg,#394fdd,#5546da);color:white;gap:25px;box-shadow:0 9px 23px -6px #463cd35c}
 .cta:hover{text-decoration:none;background:#303bc9}
 .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:34px;font-size:15px;font-weight:550}

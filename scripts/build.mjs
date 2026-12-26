@@ -11,7 +11,7 @@ const files = [
   'index.html', '_headers',
   'assets/css/site.css', 'assets/css/interacoes.css', 'assets/css/discovery.css',
   'assets/js/whatsapp.js', 'assets/js/contato.js', 'assets/js/discovery.js',
-  'assets/js/fluxos.js', 'assets/js/forma.js',
+  'assets/js/fluxos.js', 'assets/js/forma.js', 'assets/js/digitacao.js',
   'assets/img/marca.svg', 'assets/img/site-visual.svg', 'assets/img/app-visual.svg',
   'assets/img/eco-visual.svg', 'assets/fontes/manrope.woff2', 'assets/fontes/inter.woff2',
   'assets/fontes/LICENSE-inter.txt', 'assets/fontes/LICENSE-manrope.txt',
